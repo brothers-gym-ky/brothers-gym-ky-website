@@ -1,5 +1,4 @@
 import brothersPhoto from "@/public/images/brothers.jpg";
-import insidePhoto from "@/public/images/inside.jpg";
 import { formatPrice, getPlan, partnerCallout, plans } from "./memberships";
 import { partners as partnerList } from "./partners";
 import { anchors, links, site } from "./site";
@@ -105,23 +104,17 @@ export const rates: RatesContent = {
 };
 
 export type InsideContent = {
-  eyebrow: string;
   heading: string;
-  image: ImageSlot;
-  columns: { title: string; items: string[] }[];
-  kicker: string;
+  /** Read as: terms[0] + terms[1] = result. */
+  terms: { label: string; title: string; items: string[] }[];
+  result: string;
 };
 
 export const inside: InsideContent = {
-  eyebrow: "What's inside",
-  heading: "Old school + new school",
-  image: {
-    src: insidePhoto,
-    alt: "Rows of racks and a cable machine on the rubber floor inside Brothers Gym",
-    position: "center 60%",
-  },
-  columns: [
+  heading: "What's inside",
+  terms: [
     {
+      label: "Old school",
       title: "Bodybuilding culture",
       items: [
         "New and refurbished classic machines",
@@ -130,6 +123,7 @@ export const inside: InsideContent = {
       ],
     },
     {
+      label: "New school",
       title: "Weight room energy",
       items: [
         "Large functional training area",
@@ -138,7 +132,7 @@ export const inside: InsideContent = {
       ],
     },
   ],
-  kicker: "= The Brothers Gym vibe",
+  result: "The Brothers Gym vibe",
 };
 
 export type BrothersContent = {

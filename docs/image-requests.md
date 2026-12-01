@@ -14,9 +14,8 @@ Anything missing gets a marked `[TODO]` placeholder at the right size until it a
 | Slot | Status | Orientation | Minimum size | What we need |
 | --- | --- | --- | --- | --- |
 | Hero background | **Needed** (placeholder on the site now) | **Landscape** 16:9 | 2880 × 1620 | Wide shot of the gym floor: racks, iron, depth. It sits behind dark text at 24% visibility, so a busy, textured shot works. Shoot it level and wide; portrait phone shots don't crop well here. |
-| "Old school + new school" | Can use `inside.jpg` (as in the mockup) | Portrait 4:5 | 1600 × 2000 | Have one. A shot of the classic/refurbished machines would be a nice alternative. |
 | "Yes, we're actually brothers" | Using `brothers.jpg` | Portrait 3:4 | 1200 × 1600 | Have it. |
-| Visit / location | `sign.jpg` available, not placed yet | Portrait or landscape | 1600 on the long side | Exterior, sign, or the Broadway entrance. A shot of the parking lot would also help. |
+| Visit / location | `sign.jpg` available, not placed yet (`inside.jpg` is also unused now) | Portrait or landscape | 1600 on the long side | Exterior, sign, or the Broadway entrance. A shot of the parking lot would also help. |
 
 ## Site-wide
 
