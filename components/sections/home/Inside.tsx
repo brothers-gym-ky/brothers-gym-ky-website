@@ -32,7 +32,7 @@ function TermCard({ term }: { term: InsideContent["terms"][number] }) {
         <span className="type-display text-[2.75rem] leading-heading md:text-[3.25rem]">
           {term.label}
         </span>{" "}
-        <span className="type-button text-[1.375rem] tracking-normal text-fairway-light">
+        <span className="type-button text-[1.375rem] text-fairway-light">
           {term.title}
         </span>
       </h3>

@@ -11,7 +11,8 @@ export function PlanCard({ plan }: { plan: Plan }) {
       className={[
         "flex flex-col gap-3.5 rounded-card px-6 py-6 sm:px-7 md:py-8",
         featured
-          ? "bg-ivory text-black [--focus-ring:var(--color-black)]"
+          ? // Tablet: featured plan takes the full row so the other two pair up below.
+            "bg-ivory text-black [--focus-ring:var(--color-black)] md:col-span-2 lg:col-span-1"
           : "border border-line-strong",
       ].join(" ")}
     >
@@ -20,7 +21,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
       ) : (
         <p className="type-label self-start py-1 text-nickel">{plan.tag}</p>
       )}
-      <h3 className="type-button text-[1.875rem] tracking-normal">{plan.name}</h3>
+      <h3 className="type-button text-[1.875rem]">{plan.name}</h3>
       <PriceDisplay plan={plan} size="card" />
       <p className={`text-base leading-normal ${featured ? "" : "text-ivory-muted"}`}>
         {plan.blurb}

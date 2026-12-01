@@ -70,7 +70,7 @@ export function MobileMenu({ nav, cta, login }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="type-button inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border-2 border-nickel px-3 text-lg text-ivory"
+        className="type-button inline-flex min-h-13 min-w-13 items-center justify-center gap-2 rounded-full border-2 border-nickel px-3 text-lg text-ivory"
       >
         <MenuIcon open={open} />
         <span className="sr-only sm:not-sr-only">Menu</span>
