@@ -16,20 +16,21 @@ type SiteHeaderProps = {
 export function SiteHeader({ siteName, nav, cta, login }: SiteHeaderProps) {
   return (
     <header className="relative">
-      <Container className="flex items-center justify-between gap-3 py-3 lg:gap-4 lg:py-4.5">
+      <Container className="flex items-center justify-between gap-2 py-3 sm:gap-3 lg:gap-4 lg:py-4.5">
         <NextLink
           href="/"
-          className="flex min-h-11 shrink-0 items-center gap-2.5 no-underline lg:gap-3.5"
+          className="flex min-h-11 shrink-0 items-center gap-2 no-underline sm:gap-2.5 lg:gap-3.5"
         >
           {/* Logo is decorative; the wordmark next to it is the link text. */}
           <Image
             src={logo}
             alt=""
             className="size-11 object-contain lg:size-14"
-            sizes="56px"
+            sizes="(min-width: 1024px) 56px, 44px"
             loading="eager"
           />
-          <span className="type-display text-2xl tracking-wordmark lg:text-[1.875rem]">
+          {/* Under 360px the logo carries the brand; the name stays for screen readers. */}
+          <span className="type-display text-[1.375rem] tracking-wordmark max-[359px]:sr-only min-[400px]:text-2xl lg:text-[1.875rem]">
             {siteName}
           </span>
         </NextLink>
@@ -40,14 +41,14 @@ export function SiteHeader({ siteName, nav, cta, login }: SiteHeaderProps) {
               <li key={item.label}>
                 <a
                   href={item.href}
-                  className="inline-flex min-h-11 items-center no-underline hover:text-nickel"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center no-underline hover:text-nickel"
                 >
                   {item.label}
                 </a>
               </li>
             ))}
             <li>
-              <Button href={cta.href} size="sm">
+              <Button href={cta.href}>
                 {cta.label}
               </Button>
             </li>
@@ -56,7 +57,7 @@ export function SiteHeader({ siteName, nav, cta, login }: SiteHeaderProps) {
 
         {/* Below lg: short Join pill stays visible next to the menu button. */}
         <div className="flex items-center gap-2 lg:hidden">
-          <Button href={cta.href} size="sm">
+          <Button href={cta.href} tight>
             {cta.shortLabel}
           </Button>
           <MobileMenu nav={nav} cta={cta} login={login} />
