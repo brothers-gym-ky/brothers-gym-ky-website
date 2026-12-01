@@ -10,8 +10,7 @@
   --color-black: #0f100e;
   --color-surface: #1a1b18;
   --color-line: #2a2d27;
-  --color-line-strong: #3a3d36; /* outlined plan cards */
-  --color-line-dashed: #5a5d55; /* TODO(design): one-off, only the community partner box border. Keep or fold into line-strong? */
+  --color-line-strong: #3a3d36; /* outlined plan cards, partner callout, image placeholders */
   --color-ivory: #faf7eb;
   --color-ivory-muted: #e8e4d6;
   --color-nickel: #b9b4a6;
@@ -31,7 +30,9 @@
   --leading-heading: 0.9;
 
   --text-display-xl: clamp(4rem, 10vw, 9.5rem); /* hero h1: 64px to 152px */
+  --text-display-address: clamp(3.5rem, 9vw, 8.25rem); /* visit h2: 56px to 132px */
   --text-display-lg: clamp(2.75rem, 6vw, 5rem); /* section h2: 44px to 80px */
+  --text-display-md: clamp(2.75rem, 5.5vw, 4.5rem); /* section h2: 44px to 72px */
 
   --container-page: 80rem; /* 1280px */
 }

@@ -32,6 +32,19 @@ export function isPlaceholder(image: ImageSlot): image is PlaceholderImage {
   return "placeholder" in image;
 }
 
+export type PartnerCallout = {
+  heading: string;
+  body: string;
+  cta: Link;
+};
+
+export type Partner = {
+  name: string;
+  eyebrow: string;
+  body: string;
+  cta: Link;
+};
+
 export type PlanId = "founding" | "regular" | "dayPass";
 
 export type Plan = {

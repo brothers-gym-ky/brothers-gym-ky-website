@@ -1,5 +1,5 @@
 import { links } from "./site";
-import type { Plan, PlanId } from "./types";
+import type { PartnerCallout, Plan, PlanId } from "./types";
 
 export const plans: Plan[] = [
   {
@@ -36,6 +36,12 @@ export const plans: Plan[] = [
     cta: { label: "Buy a day pass", href: links.dayPass, external: true },
   },
 ];
+
+export const partnerCallout: PartnerCallout = {
+  heading: "Community partner?",
+  body: "Ask about a special rate for your organization.",
+  cta: { label: "Ask us", href: links.partnerEnquiry, external: true },
+};
 
 export function getPlan(id: PlanId): Plan {
   const plan = plans.find((p) => p.id === id);

@@ -36,6 +36,8 @@ export const links = {
   directions: "[TODO: Google Maps directions URL]",
   instagram: "[TODO: Instagram URL]",
   facebook: "[TODO: Facebook URL]",
+  starks: "[TODO: Starks Sports Training URL]",
+  pureDrive: "[TODO: Pure Drive Golf Performance simulator booking URL]",
 
   // Pages that don't exist yet
   about: "[TODO: About page]",
