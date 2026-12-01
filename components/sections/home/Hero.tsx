@@ -24,7 +24,7 @@ export function Hero({
       className="relative overflow-hidden border-y border-line"
     >
       {isPlaceholder(image) ? (
-        <ImagePlaceholder image={image} fill />
+        <ImagePlaceholder image={image} fill framed={false} />
       ) : (
         <>
           <Image

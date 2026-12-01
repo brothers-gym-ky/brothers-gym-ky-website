@@ -15,7 +15,7 @@ export function MarkerNote({
 }: MarkerNoteProps) {
   const look =
     variant === "sticker"
-      ? "bg-ivory px-3 py-1 text-black -rotate-3 text-[1.375rem]"
+      ? "bg-ivory px-3 py-1 text-black -rotate-3 whitespace-nowrap text-lg sm:text-[1.375rem]"
       : "text-ivory -rotate-2 text-[1.3125rem]";
   return (
     <p className={`font-marker inline-block self-start ${look} ${className}`}>

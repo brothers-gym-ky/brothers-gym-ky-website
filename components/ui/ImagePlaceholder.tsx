@@ -4,6 +4,8 @@ type ImagePlaceholderProps = {
   image: PlaceholderImage;
   /** Fill the positioned parent instead of sizing by aspect ratio. */
   fill?: boolean;
+  /** Dashed card frame. Turn off for full-bleed backgrounds. */
+  framed?: boolean;
   className?: string;
 };
 
@@ -14,6 +16,7 @@ type ImagePlaceholderProps = {
 export function ImagePlaceholder({
   image,
   fill = false,
+  framed = true,
   className = "",
 }: ImagePlaceholderProps) {
   return (
@@ -25,10 +28,8 @@ export function ImagePlaceholder({
       style={fill ? undefined : { aspectRatio: `${image.width} / ${image.height}` }}
       className={[
         "flex items-end justify-end overflow-hidden bg-surface p-3",
-        // Inline: dashed card. Fill: bare background (the parent has its own borders).
-        fill
-          ? "absolute inset-0"
-          : "w-full rounded-card border-2 border-dashed border-line-strong",
+        fill ? "absolute inset-0" : "w-full",
+        framed ? "rounded-card border-2 border-dashed border-line-strong" : "",
         className,
       ].join(" ")}
     >

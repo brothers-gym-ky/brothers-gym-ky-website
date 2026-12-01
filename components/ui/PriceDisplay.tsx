@@ -7,7 +7,7 @@ type PriceDisplayProps = {
 
 const sizes = {
   hero: { amount: "text-8xl leading-[0.85]", period: "text-[2rem]" },
-  card: { amount: "text-[4.75rem] leading-[0.9]", period: "text-[1.625rem]" },
+  card: { amount: "text-[4rem] leading-[0.9] md:text-[4.75rem]", period: "text-[1.625rem]" },
 } as const;
 
 export function PriceDisplay({ plan, size }: PriceDisplayProps) {
