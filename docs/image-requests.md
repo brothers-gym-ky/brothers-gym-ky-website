@@ -23,7 +23,7 @@ Anything missing gets a marked `[TODO]` placeholder at the right size until it a
 | --- | --- | --- |
 | Logo | Have `logo-ivory.png` (552 × 547) | An **SVG** (vector) version if the designer has one. Ivory on transparent, plus a dark version. |
 | Favicon / app icon | Made from `logo-ivory.png` on a black circle (`app/icon.png`, `app/apple-icon.png`) | Optional: a simplified mark (just "GYM" or the bull) reads better at 16 to 32px. SVG or 512 × 512 PNG. |
-| Social share image | **Needed** | 1200 × 630, landscape. Shown when the link is shared in texts or Facebook. A gym photo works; we'll add the logo. |
+| Social share image | Done: `public/og-image.png`, built from `sign.jpg` and the logo (`npm run og-image`) | Optional: a better landscape exterior or gym-floor photo would make a stronger share card. 1200 × 630 or larger. |
 
 ## Nice to have (future pages)
 
