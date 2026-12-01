@@ -1,0 +1,61 @@
+import type { StaticImageData } from "next/image";
+
+export type Link = {
+  label: string;
+  href: string;
+  /** Opens off-site (GymMaster, socials, maps). */
+  external?: boolean;
+};
+
+export type Photo = {
+  src: StaticImageData;
+  /** Empty string for decorative images. */
+  alt: string;
+  /** CSS object-position, e.g. "center 55%". */
+  position?: string;
+};
+
+/** A photo we don't have yet. Rendered as a visible [TODO] box at the right size. */
+export type PlaceholderImage = {
+  placeholder: true;
+  /** What to shoot, e.g. "Hero photo, landscape gym floor". */
+  todo: string;
+  width: number;
+  height: number;
+  /** Alt text the real photo will need. Empty string if decorative. */
+  alt: string;
+};
+
+export type ImageSlot = Photo | PlaceholderImage;
+
+export function isPlaceholder(image: ImageSlot): image is PlaceholderImage {
+  return "placeholder" in image;
+}
+
+export type PartnerCallout = {
+  heading: string;
+  body: string;
+  cta: Link;
+};
+
+export type Partner = {
+  name: string;
+  eyebrow: string;
+  body: string;
+  cta: Link;
+};
+
+export type PlanId = "founding" | "regular" | "dayPass";
+
+export type Plan = {
+  id: PlanId;
+  name: string;
+  tag: string;
+  limited: boolean;
+  featured: boolean;
+  priceUsd: number;
+  /** null = one-time purchase. */
+  period: "mo" | null;
+  blurb: string;
+  cta: Link;
+};
