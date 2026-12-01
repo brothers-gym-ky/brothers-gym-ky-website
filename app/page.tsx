@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { BoringStuff } from "@/components/sections/home/BoringStuff";
 import { Brothers } from "@/components/sections/home/Brothers";
 import { Hero } from "@/components/sections/home/Hero";
@@ -16,10 +17,21 @@ import {
   visit,
   whyDifferent,
 } from "@/content/home";
+import { gymJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(gymJsonLd()).replace(/</g, "\\u003c"),
+        }}
+      />
       <Hero {...hero} />
       <WhyDifferent {...whyDifferent} />
       <Rates {...rates} />
