@@ -9,7 +9,7 @@ To find any placeholders this list missed:
 
 These block a real launch: visitors would hit dead links or a placeholder.
 
-### Links (all in `content/site.ts`, `links`)
+### Links (URLs live in `content/site.ts`, `links`)
 
 GymMaster (portal: `https://brothersgymky.gymmasteronline.com`):
 
@@ -17,22 +17,22 @@ Three membership types are sold to the public, each its own type in GymMaster: *
 
 - In GymMaster admin, open each membership type and copy its Buy Online link.
 - Or from the API: `GET https://brothersgymky.gymmasteronline.com/v4/m/club/membership` lists them with their `signup_url`, no login needed. **As of 2026-12-02 it returns an empty list** (API v4 is on, but no type shows as sold online).
-- [ ] **In GymMaster, mark Standard, Founders, and Day Pass as available for online signup.** Until then the API lists none of them, and the portal's Buy Online links may not work either.
+- [ ] **API still lists no membership types** (checked 2026-12-02). The Buy Online links below work, so this only matters for the in-site signup later. Check each type's online signup / API visibility settings in GymMaster.
 
-- [ ] `join`: Standard membership's Buy Online link. https://brothersgymky.gymmasteronline.com/portal/membership/1a08933c659d8287609c16fed3bc1845
-- [ ] `joinFounding`: Founders membership's Buy Online link. https://brothersgymky.gymmasteronline.com/portal/membership/0b1d03ed669b7e9a146103b89d61beec
-- [ ] `dayPass`: Day Pass membership's Buy Online link. https://brothersgymky.gymmasteronline.com/portal/membership/8de1f1ea91fa731b9697aeac8f4d6aea
+- [x] `join`: Standard membership's Buy Online link.
+- [x] `joinFounding`: Founders membership's Buy Online link.
+- [x] `dayPass`: Day Pass membership's Buy Online link.
 - [x] `login`: `https://brothersgymky.gymmasteronline.com/portal/login`
 - [x] `partnerEnquiry`: `https://brothersgymky.gymmasteronline.com/portal/enquiry`, the portal's general enquiry form. Later via API: `POST /v4/m/signup/prospect` with the `CONTACT_US` form.
 - [x] `cancel`: the member portal login. Online cancellation is on in GymMaster; there's no public cancel page because a member has to log in first. Later via API: `POST /v4/m/member/{id}/membership/{membershipid}/cancel`.
 
 Other:
 
-- [ ] `directions`: Google Maps directions URL for 1034 Broadway https://www.google.com/maps/dir//1034+Broadway+St,+Paducah,+KY+42001/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x887a105af785b6cb:0x6178a1397490bced?sa=X&ved=1t:707&ictx=111
-- [ ] `instagram`: Instagram profile URL https://www.instagram.com/brothersgymky/
-- [ ] `facebook`: Facebook page URL https://www.facebook.com/BrothersGymKY
-- [ ] `starks`: Starks Sports Training URL ("See training options") https://starkssportstraining.com/
-- [ ] `pureDrive`: Pure Drive Golf Performance simulator booking URL ("Book the simulator") https://puredriveky.com/
+- [x] `directions`: Google Maps directions to 1034 Broadway.
+- [x] `instagram`: `@brothersgymky`.
+- [x] `facebook`: `BrothersGymKY`.
+- [x] `starks`: Starks Sports Training homepage ("See training options").
+- [x] `pureDrive`: Pure Drive homepage ("Book the simulator"). Their `/m/bookings` page needs a login, so it can't be the link. If they have a public booking page, swap it in.
 
 ### Pages that don't exist yet
 
@@ -56,11 +56,10 @@ Full specs and how to send them: [`docs/image-requests.md`](docs/image-requests.
 
 ### Facts to confirm
 
-- [ ] **Map coordinates** (`content/site.ts`, `site.geo`): from OpenStreetMap, which has two points for 1034 Broadway about 75m apart. Check against the Google Maps pin. @37.0831435,-88.6067907
+- [x] **Map coordinates** (`content/site.ts`, `site.geo`): now the Google Maps pin, 37.0831435, -88.6067907.
 
 ## Happens automatically once the above is done
 
-- Social links in search results (JSON-LD `sameAs`) appear once `instagram` and `facebook` are real URLs.
 - If the address, hours, or tagline change, run `npm run og-image` to rebuild the share image.
 
 ## GymMaster API (end goal: members never leave the site)
