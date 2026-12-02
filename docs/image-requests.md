@@ -13,9 +13,9 @@ Anything missing gets a marked `[TODO]` placeholder at the right size until it a
 
 | Slot | Status | Orientation | Minimum size | What we need |
 | --- | --- | --- | --- | --- |
-| Hero background | **Needed** (placeholder on the site now) | **Landscape** 16:9 | 2880 × 1620 | Wide shot of the gym floor: racks, iron, depth. It sits behind dark text at 24% visibility, so a busy, textured shot works. Shoot it level and wide; portrait phone shots don't crop well here. |
-| "Yes, we're actually brothers" | Using `brothers.jpg` | Portrait 3:4 | 1200 × 1600 | Have it. |
-| Visit / location | `sign.jpg` available, not placed yet (`inside.jpg` is also unused now) | Portrait or landscape | 1600 on the long side | Exterior, sign, or the Broadway entrance. A shot of the parking lot would also help. |
+| Hero background | Using `inside.jpg` (1200 × 1600 portrait). An upgrade is welcome. | **Landscape** 16:9 | 2880 × 1620 | Wide shot of the gym floor: racks, iron, depth. It sits behind dark text at 24% visibility, so a busy, textured shot works. Shoot it level and wide. |
+| "Yes, we're actually brothers" | Using `brothers-sidewalk.jpg` (860 × 718, cropped from `brothersundersign2.JPG`) | Fills 4:5 on phones, 4:3 on tablets, about square on desktop | 1600 on the long side | Have it. A sharper shot of just the three of them would help on large screens. No kids without a parent's OK. |
+| Visit / location | Using `sign.jpg` | Portrait 4:5 | 1600 on the long side | Have it. A parking lot shot would still help. |
 
 ## Site-wide
 
@@ -29,5 +29,6 @@ Anything missing gets a marked `[TODO]` placeholder at the right size until it a
 
 - Sauna and locker rooms (Facilities): landscape, 2400 × 1600.
 - Functional training area, strongman equipment, dumbbell rack: landscape or portrait, 2000 on the long side.
-- Partners (Starks Sports Training, Pure Drive Golf simulator): their logos as SVG or PNG, plus one photo each.
+- Partners (Starks Sports Training, Pure Drive Golf simulator): official logo files (SVG or large PNG; the site shows them recoloured to ivory, using logos found online for now), plus one photo each.
+- About page: `exterior-before.jpg` (the building before the reno) is ready for it.
 - Member appreciation nights or events, for About and Community.
