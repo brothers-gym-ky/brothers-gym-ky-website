@@ -13,9 +13,8 @@ export const site = {
     short: "1034 Broadway",
     area: "Downtown Paducah",
   },
-  // From OpenStreetMap (house-level match for 1034 Broadway Street).
-  // TODO: confirm against the Google Maps pin; OSM has a second point ~75m west.
-  geo: { latitude: 37.0832306, longitude: -88.6064588 },
+  // From the Google Maps pin for 1034 Broadway St.
+  geo: { latitude: 37.0831435, longitude: -88.6067907 },
   phone: { display: "(270) 201-5994", e164: "+12702015994" },
   hours: "24/7",
   /** schema.org openingHours format. */
@@ -32,20 +31,25 @@ export const site = {
 export const links = {
   // GymMaster member portal. Join, founding, and day pass are each their own
   // membership type, so each gets that type's "Buy Online" (signup_url) link.
-  join: "[TODO: GymMaster Standard membership signup URL]",
-  joinFounding: "[TODO: GymMaster Founders membership signup URL]",
-  dayPass: "[TODO: GymMaster Day Pass signup URL]",
+  join: "https://brothersgymky.gymmasteronline.com/portal/membership/1a08933c659d8287609c16fed3bc1845",
+  joinFounding:
+    "https://brothersgymky.gymmasteronline.com/portal/membership/0b1d03ed669b7e9a146103b89d61beec",
+  dayPass:
+    "https://brothersgymky.gymmasteronline.com/portal/membership/8de1f1ea91fa731b9697aeac8f4d6aea",
   login: "https://brothersgymky.gymmasteronline.com/portal/login",
   partnerEnquiry: "https://brothersgymky.gymmasteronline.com/portal/enquiry",
   // Members cancel online from the portal after they log in.
   cancel: "https://brothersgymky.gymmasteronline.com/portal/login",
 
   // Other
-  directions: "[TODO: Google Maps directions URL]",
-  instagram: "[TODO: Instagram URL]",
-  facebook: "[TODO: Facebook URL]",
-  starks: "[TODO: Starks Sports Training URL]",
-  pureDrive: "[TODO: Pure Drive Golf Performance simulator booking URL]",
+  // Directions to the gym's Google Maps place (tracking params removed).
+  directions:
+    "https://www.google.com/maps/dir//1034+Broadway+St,+Paducah,+KY+42001/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x887a105af785b6cb:0x6178a1397490bced",
+  instagram: "https://www.instagram.com/brothersgymky/",
+  facebook: "https://www.facebook.com/BrothersGymKY",
+  starks: "https://starkssportstraining.com/",
+  // Pure Drive's homepage. TODO: swap for a direct simulator booking page if they have one.
+  pureDrive: "https://puredriveky.com/",
 
   // Pages that don't exist yet
   about: "[TODO: About page]",
