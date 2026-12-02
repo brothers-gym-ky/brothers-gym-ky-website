@@ -14,27 +14,30 @@ These block a real launch: visitors would hit dead links or a placeholder.
 GymMaster (portal: `https://brothersgymky.gymmasteronline.com`):
 
 Three membership types are sold to the public, each its own type in GymMaster: **Standard**, **Founders**, and **Day Pass**. Each type has its own "Buy Online" link (`signup_url` in the API spec, `docs/gymmaster-openapi.json`), described as the link to "use for a Join button on a club website." Two ways to get them:
+
 - In GymMaster admin, open each membership type and copy its Buy Online link.
 - Or from the API: `GET https://brothersgymky.gymmasteronline.com/v4/m/club/membership` lists them with their `signup_url`, no login needed. **As of 2026-12-02 it returns an empty list** (API v4 is on, but no type shows as sold online).
 - [ ] **In GymMaster, mark Standard, Founders, and Day Pass as available for online signup.** Until then the API lists none of them, and the portal's Buy Online links may not work either.
 
-- [ ] `join`: Standard membership's Buy Online link.
-- [ ] `joinFounding`: Founders membership's Buy Online link. (Answered: it's its own type, so it gets its own link, not the same as `join`.)
-- [ ] `dayPass`: Day Pass membership's Buy Online link. (Answered: it's a membership type, not a shop product.)
+- [ ] `join`: Standard membership's Buy Online link. https://brothersgymky.gymmasteronline.com/portal/membership/1a08933c659d8287609c16fed3bc1845
+- [ ] `joinFounding`: Founders membership's Buy Online link. https://brothersgymky.gymmasteronline.com/portal/membership/0b1d03ed669b7e9a146103b89d61beec
+- [ ] `dayPass`: Day Pass membership's Buy Online link. https://brothersgymky.gymmasteronline.com/portal/membership/8de1f1ea91fa731b9697aeac8f4d6aea
 - [x] `login`: `https://brothersgymky.gymmasteronline.com/portal/login`
 - [x] `partnerEnquiry`: `https://brothersgymky.gymmasteronline.com/portal/enquiry`, the portal's general enquiry form. Later via API: `POST /v4/m/signup/prospect` with the `CONTACT_US` form.
 - [x] `cancel`: the member portal login. Online cancellation is on in GymMaster; there's no public cancel page because a member has to log in first. Later via API: `POST /v4/m/member/{id}/membership/{membershipid}/cancel`.
 
 Other:
-- [ ] `directions`: Google Maps directions URL for 1034 Broadway
-- [ ] `instagram`: Instagram profile URL
-- [ ] `facebook`: Facebook page URL
-- [ ] `starks`: Starks Sports Training URL ("See training options")
-- [ ] `pureDrive`: Pure Drive Golf Performance simulator booking URL ("Book the simulator")
+
+- [ ] `directions`: Google Maps directions URL for 1034 Broadway https://www.google.com/maps/dir//1034+Broadway+St,+Paducah,+KY+42001/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x887a105af785b6cb:0x6178a1397490bced?sa=X&ved=1t:707&ictx=111
+- [ ] `instagram`: Instagram profile URL https://www.instagram.com/brothersgymky/
+- [ ] `facebook`: Facebook page URL https://www.facebook.com/BrothersGymKY
+- [ ] `starks`: Starks Sports Training URL ("See training options") https://starkssportstraining.com/
+- [ ] `pureDrive`: Pure Drive Golf Performance simulator booking URL ("Book the simulator") https://puredriveky.com/
 
 ### Pages that don't exist yet
 
 Linked from the nav and footer; currently `[TODO]` links. Build each route once there's real content.
+
 - [ ] About (also the "Read our story" button): `links.about`
 - [ ] Training: `links.training`
 - [ ] Privacy: `links.privacy`
@@ -42,15 +45,16 @@ Linked from the nav and footer; currently `[TODO]` links. Build each route once 
 ### Photos
 
 Full specs and how to send them: [`docs/image-requests.md`](docs/image-requests.md).
+
 - [ ] **Hero background**: landscape gym-floor photo, 2880 × 1620 minimum. Placeholder on the site now (`content/home.ts`, `hero.image`).
 
 ### Deploy
 
-- [ ] Set `SITE_URL` in Netlify (Site configuration > Environment variables), e.g. `https://yourdomain.com`. **Production builds fail without it, on purpose.** It drives the canonical URL, Open Graph tags, sitemap, robots.txt, and JSON-LD.
+- [x] Set `SITE_URL` in Netlify (Site configuration > Environment variables), e.g. `https://yourdomain.com`. **Production builds fail without it, on purpose.** It drives the canonical URL, Open Graph tags, sitemap, robots.txt, and JSON-LD.
 
 ### Facts to confirm
 
-- [ ] **Map coordinates** (`content/site.ts`, `site.geo`): from OpenStreetMap, which has two points for 1034 Broadway about 75m apart. Check against the Google Maps pin.
+- [ ] **Map coordinates** (`content/site.ts`, `site.geo`): from OpenStreetMap, which has two points for 1034 Broadway about 75m apart. Check against the Google Maps pin. @37.0831435,-88.6067907
 
 ## Happens automatically once the above is done
 
@@ -91,6 +95,7 @@ How GymMaster does it (`docs/gymmaster-openapi.json`): waivers aren't standalone
 - [ ] **Privacy page** (already a TODO above) must cover signatures, photo IDs, and personal details stored in GymMaster.
 
 **Later (API, members never leave the site):**
+
 1. `GET /membershiptype/{id}/agreement`: the agreements for the chosen type, each with a heading, its body as **HTML**, and points to tick or initial. Send the member token so their name fills into the text.
 2. Show it with a checkbox or initials box per point, and a signature pad (`<canvas>`, a client component; the only one in the signup flow that needs `"use client"` besides payment).
 3. `POST /member/{id}/signature` with the drawn image (`canvas.toDataURL()` works) and the `membershipid`.
@@ -98,6 +103,7 @@ How GymMaster does it (`docs/gymmaster-openapi.json`): waivers aren't standalone
 5. `GET /member/{id}/membership/{membershipid}/agreement` returns `agreed`. Use it to prompt logged-in members who haven't signed.
 
 Open questions for the build:
+
 - [ ] **Order**: signup creates the member first (`POST /signup`), then they sign, then they pay? Or sign before paying is required? The API allows either; decide what happens if someone signs up and closes the tab before signing.
 - [ ] **Sanitise the agreement HTML** before rendering it; it comes from GymMaster, so treat it as untrusted.
 - [ ] **Parent signature**: the API mentions a "parent signature" on agreements but gives no way to send one. Ask GymMaster support how a parent signs for a minor through v4 (only matters if minors are allowed).
