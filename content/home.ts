@@ -1,4 +1,6 @@
-import brothersPhoto from "@/public/images/brothers.jpg";
+import brothersPhoto from "@/public/images/brothers-sidewalk.jpg";
+import gymFloorPhoto from "@/public/images/inside.jpg";
+import signPhoto from "@/public/images/sign.jpg";
 import { formatPrice, getPlan, partnerCallout, plans } from "./memberships";
 import { partners as partnerList } from "./partners";
 import { anchors, links, site } from "./site";
@@ -33,14 +35,13 @@ export const hero: HeroContent = {
   headingLines: ["Strength is", "built here."],
   body: "A gym for lifters, by lifters, and for anyone ready to start. Old school iron, college weight room energy, and a crew that is glad you showed up.",
   markerNote: "Marketing budget: $0. Good gym though.",
-  // TODO: replace with a landscape gym-floor photo (docs/image-requests.md).
-  // Once it's a real photo it sits behind a 76% dark overlay, so alt stays "".
+  // Portrait phone shot (1200 x 1600): tall on mobile, a band of the rack row on
+  // desktop. Sits behind a 76% dark overlay, so it's decorative and alt stays "".
+  // A wider, higher-res gym-floor photo is still on the wish list.
   image: {
-    placeholder: true,
-    todo: "Hero photo, landscape gym floor",
-    width: 2880,
-    height: 1620,
+    src: gymFloorPhoto,
     alt: "",
+    position: "center 52%",
   },
   offer: {
     tag: "Founding membership · limited time",
@@ -154,8 +155,8 @@ export const brothers: BrothersContent = {
   cta: { label: "Read our story", href: links.about },
   image: {
     src: brothersPhoto,
-    alt: "The brothers and their kids in Brothers Gym shirts in front of the bull logo",
-    position: "center 30%",
+    alt: "The three brothers standing on the sidewalk outside Brothers Gym on Broadway",
+    position: "53% center",
   },
   markerNote: "Our mom says we're special!",
 };
@@ -202,6 +203,7 @@ export type VisitContent = {
   paragraphs: string[];
   primary: Link;
   secondary: Link;
+  image: ImageSlot;
 };
 
 const [streetNumber, ...streetName] = site.address.short.split(" ");
@@ -215,4 +217,9 @@ export const visit: VisitContent = {
   ],
   primary: { label: headerCta.label, href: headerCta.href },
   secondary: { label: "Directions", href: links.directions, external: true },
+  image: {
+    src: signPhoto,
+    alt: "The Brothers Gym 24/7 pole sign on the white brick corner of the building on Broadway",
+    position: "40% 45%",
+  },
 };

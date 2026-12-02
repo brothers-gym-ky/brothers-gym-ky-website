@@ -46,7 +46,9 @@ Linked from the nav and footer; currently `[TODO]` links. Build each route once 
 
 Full specs and how to send them: [`docs/image-requests.md`](docs/image-requests.md).
 
-- [ ] **Hero background**: landscape gym-floor photo, 2880 × 1620 minimum. Placeholder on the site now (`content/home.ts`, `hero.image`).
+- [x] **Hero background**: using `inside.jpg` (the rack row). It's a 1200 × 1600 portrait phone shot, fine behind the dark overlay. A wide, high-res gym-floor shot would still be an upgrade (see Nice to have).
+- [x] **Brothers photo**: `brothers-sidewalk.jpg`, cropped from `brothersundersign2.JPG` to just the three brothers. The old `brothers.jpg` (with the kids, no permission) is removed from the site. It's still in git history.
+- [ ] **Partner logos**: on the site now, recoloured to ivory from logos found online (`public/images/partners/`). Confirm Starks and Pure Drive are OK with it, and ask each for an official logo file (SVG ideally). Pure Drive's is only 252 × 200.
 
 ### Deploy
 
@@ -113,7 +115,9 @@ Open questions for the build:
 
 - [ ] **Logo as SVG**: sharper everywhere, and removes a small Lighthouse image warning.
 - [ ] **Simplified favicon mark** (just "GYM" or the bull): the full circular logo is hard to read at 16 to 32px.
-- [ ] **Unused photos**: `sign.jpg` (only in the share image) and `inside.jpg` aren't on any page. Candidates for the Visit section or a future About page.
-- [ ] **Future page photos**: sauna and locker rooms, training area, partner logos, member events (see `docs/image-requests.md`).
+- [x] **Unused photos**: `inside.jpg` is the hero, `sign.jpg` is in the Visit section.
+- [ ] **About page photo**: `exterior-before.jpg` (the building before the reno, cropped from `bgymexteriormarketing.jpg`) is saved for the About page.
+- [ ] **Bigger hero photo**: a landscape gym-floor shot, 2880 × 1620 minimum, would look sharper than the current 1200px-wide one.
+- [ ] **Future page photos**: sauna and locker rooms, training area, member events (see `docs/image-requests.md`).
 - [ ] **Real-device check before launch**: VoiceOver on an iPhone, and a Lighthouse run on the live Netlify URL.
 - [ ] **Lighthouse suggestions** (scores are already 100): about 28 KB unused and 14 KB legacy JavaScript from Next.js, and a 6.6 KB render-blocking stylesheet. Not worth chasing unless scores drop.

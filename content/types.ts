@@ -40,6 +40,8 @@ export type PartnerCallout = {
 
 export type Partner = {
   name: string;
+  /** One-colour ivory mark on transparent, for the green band. */
+  logo: StaticImageData;
   eyebrow: string;
   body: string;
   cta: Link;
