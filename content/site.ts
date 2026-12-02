@@ -30,15 +30,15 @@ export const site = {
  * "[TODO: ...]" values are placeholders still waiting on a real link.
  */
 export const links = {
-  // GymMaster
-  join: "[TODO: GymMaster join URL]",
-  // TODO: confirm whether founding members sign up through their own GymMaster
-  // link. Until then this matches `join`.
-  joinFounding: "[TODO: GymMaster join URL]",
-  dayPass: "[TODO: GymMaster day pass URL]",
-  login: "[TODO: GymMaster member login URL]",
-  partnerEnquiry: "[TODO: GymMaster community partner enquiry URL]",
-  cancel: "[TODO: GymMaster cancel membership URL]",
+  // GymMaster member portal. Join, founding, and day pass are each their own
+  // membership type, so each gets that type's "Buy Online" (signup_url) link.
+  join: "[TODO: GymMaster Standard membership signup URL]",
+  joinFounding: "[TODO: GymMaster Founders membership signup URL]",
+  dayPass: "[TODO: GymMaster Day Pass signup URL]",
+  login: "https://brothersgymky.gymmasteronline.com/portal/login",
+  partnerEnquiry: "https://brothersgymky.gymmasteronline.com/portal/enquiry",
+  // Members cancel online from the portal after they log in.
+  cancel: "https://brothersgymky.gymmasteronline.com/portal/login",
 
   // Other
   directions: "[TODO: Google Maps directions URL]",
