@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { UtilityBar } from "@/components/layout/UtilityBar";
+import { ComingSoon } from "@/components/coming-soon/ComingSoon";
+import { comingSoon, comingSoonPage } from "@/content/coming-soon";
 import { headerCta } from "@/content/home";
 import {
   footer,
@@ -46,6 +48,18 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // TEMPORARY: every route shows the "under construction" page until launch.
+  // See content/coming-soon.ts.
+  if (comingSoon) {
+    return (
+      <html lang="en" className={fontVariables}>
+        <body>
+          <ComingSoon {...comingSoonPage} />
+        </body>
+      </html>
+    );
+  }
+
   return (
     <html lang="en" className={fontVariables}>
       <body className="flex min-h-dvh flex-col">
