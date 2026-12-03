@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { NewTabNote, newTabProps } from "./newTab";
 
 type BaseProps = {
   href: string;
@@ -16,14 +17,12 @@ type BaseProps = {
 type ButtonProps = BaseProps &
   (
     | { variant?: "primary"; size?: "md" | "lg" }
-    | { variant: "secondary" | "secondary-muted"; size?: "sm" | "md" | "lg" }
+    | { variant: "secondary"; size?: "sm" | "md" | "lg" }
   );
 
 const variants = {
   primary: "bg-fairway text-ivory hover:bg-fairway/85",
   secondary: "border-2 border-ivory text-ivory hover:bg-ivory hover:text-black",
-  "secondary-muted":
-    "border-2 border-nickel text-nickel hover:bg-nickel hover:text-black",
 } as const;
 
 const sizes = {
@@ -45,6 +44,7 @@ export function Button({
   return (
     <a
       href={href}
+      {...newTabProps(href)}
       onClick={onClick}
       className={[
         "type-button inline-flex items-center justify-center rounded-full text-center leading-none no-underline",
@@ -59,6 +59,7 @@ export function Button({
       ].join(" ")}
     >
       {children}
+      <NewTabNote href={href} />
     </a>
   );
 }

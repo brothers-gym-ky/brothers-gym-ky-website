@@ -44,21 +44,6 @@ export const aboutHero: AboutHeroContent = {
   markerNote: "Our mom says we're special!",
 };
 
-export type BeforePhotoContent = {
-  image: Photo;
-  caption: string;
-};
-
-export const beforePhoto: BeforePhotoContent = {
-  image: {
-    src: exteriorBeforePhoto,
-    alt: "The building at 1034 Broadway before the renovation: a white brick storefront with dark, empty windows under a cloudy sky",
-    // The building sits in the lower half; keep it when phones crop to 16:9.
-    position: "center 80%",
-  },
-  caption: `${site.address.short}, before we moved in.`,
-};
-
 export type GymInfoContent = {
   id: string;
   heading: string;
@@ -108,12 +93,6 @@ export const faq: FaqContent = {
   heading: "FAQ",
   items: [
     {
-      question: "How do I cancel?",
-      answer:
-        "Log in to the member portal and cancel online. Month to month, no contract, no phone call.",
-      link: { label: "Member login", href: links.cancel, external: true },
-    },
-    {
       question: "How does a day pass work?",
       answer: `${formatPrice(dayPass)} gets you 24 hours. Buy it online, then scan the QR code on the door.`,
       link: { label: "Buy a day pass", href: links.dayPass, external: true },
@@ -145,6 +124,8 @@ export type LocationContent = {
   primary: Link;
   secondary: Link;
   map: { src: string; title: string };
+  /** Darkened section background. Decorative, so alt is "". */
+  background: Photo;
 };
 
 const [streetNumber, ...streetName] = site.address.short.split(" ");
@@ -172,12 +153,18 @@ export const location: LocationContent = {
     src: links.mapEmbed,
     title: `Map of ${site.name} at ${site.address.street}, ${site.address.city}`,
   },
+  // The building before the renovation, under an 80% black overlay.
+  background: {
+    src: exteriorBeforePhoto,
+    alt: "",
+    position: "center 75%",
+  },
 };
 
 export const aboutJoin: JoinBandContent = {
   eyebrow: "Memberships",
   heading: "Come lift with us.",
-  body: "Month to month. No contract. Cancel online any time.",
+  body: "Full gym, sauna, locker rooms, 24/7 access. Month to month. No contract.",
   plan: founding,
   links: [
     { label: "See all memberships", href: `/#${anchors.rates}` },

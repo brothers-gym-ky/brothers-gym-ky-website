@@ -1,4 +1,5 @@
 import type { JoinBandContent } from "@/content/types";
+import { NewTabNote, newTabProps } from "./newTab";
 import { PlanCard } from "./PlanCard";
 import { Section } from "./Section";
 import { SectionHeading } from "./SectionHeading";
@@ -19,9 +20,11 @@ export function JoinBand({ eyebrow, heading, body, plan, links }: JoinBandConten
             <li key={link.label}>
               <a
                 href={link.href}
+                {...newTabProps(link.href)}
                 className="inline-flex min-h-11 items-center text-[1.0625rem] font-semibold underline underline-offset-4 hover:no-underline"
               >
                 {link.label}
+                <NewTabNote href={link.href} />
               </a>
             </li>
           ))}

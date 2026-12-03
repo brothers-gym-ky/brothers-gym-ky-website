@@ -38,8 +38,8 @@ export const links = {
     "https://brothersgymky.gymmasteronline.com/portal/membership/8de1f1ea91fa731b9697aeac8f4d6aea",
   login: "https://brothersgymky.gymmasteronline.com/portal/login",
   partnerEnquiry: "https://brothersgymky.gymmasteronline.com/portal/enquiry",
-  // Members cancel online from the portal after they log in.
-  cancel: "https://brothersgymky.gymmasteronline.com/portal/login",
+  // Members cancel online from the portal after they log in. There's no
+  // separate cancel link on the site, on purpose.
 
   // Other
   // Directions to the gym's Google Maps place (tracking params removed).
@@ -109,8 +109,8 @@ export const footer = {
     { label: "FAQ", href: `${links.about}#${aboutAnchors.faq}` },
     { label: "Instagram", href: links.instagram, external: true },
     { label: "Facebook", href: links.facebook, external: true },
-    { label: "Cancel membership", href: links.cancel, external: true },
-    { label: "Privacy", href: links.privacy },
+    // No "Cancel membership" link on purpose: members find it after they log in.
+    // Privacy goes back in once links.privacy is a real page.
   ] satisfies Link[],
 };
 

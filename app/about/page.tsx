@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AboutHero } from "@/components/sections/about/AboutHero";
-import { BeforePhoto } from "@/components/sections/about/BeforePhoto";
 import { Faq } from "@/components/sections/about/Faq";
 import { GymInfo } from "@/components/sections/about/GymInfo";
 import { Location } from "@/components/sections/about/Location";
@@ -9,7 +8,6 @@ import {
   aboutHero,
   aboutJoin,
   aboutMeta,
-  beforePhoto,
   faq,
   gymInfo,
   location,
@@ -23,7 +21,6 @@ export default function AboutPage() {
   return (
     <>
       <AboutHero {...aboutHero} />
-      <BeforePhoto {...beforePhoto} />
       <GymInfo {...gymInfo} />
       <Faq {...faq} />
       <Location {...location} />

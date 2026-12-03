@@ -57,8 +57,9 @@ export const hero: HeroContent = {
 export const headerCta = {
   label: `Join for ${formatPrice(founding)}`,
   shortLabel: "Join",
-  // Mockup jumps to the rates section; the hero is the direct-to-signup path.
-  href: `/#${anchors.rates}`,
+  // Straight to the founding signup in GymMaster (the price in the label is
+  // the founding rate). "Memberships" in the nav still jumps to all the plans.
+  href: links.joinFounding,
 };
 
 export type WhyDifferentContent = {

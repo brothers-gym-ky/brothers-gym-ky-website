@@ -3,7 +3,10 @@ import type { StaticImageData } from "next/image";
 export type Link = {
   label: string;
   href: string;
-  /** Opens off-site (GymMaster, socials, maps). */
+  /**
+   * Off-site (GymMaster, socials, maps). Documentation only: whether a link
+   * opens in a new tab is decided from the href (components/ui/newTab.tsx).
+   */
   external?: boolean;
 };
 
