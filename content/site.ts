@@ -93,7 +93,8 @@ export const mainNav: Link[] = [
   { label: "About", href: links.about },
   { label: "Memberships", href: `/#${anchors.rates}` },
   { label: "Training", href: links.training },
-  { label: "Visit", href: `/#${anchors.visit}` },
+  // The detailed directions (map, parking, phone) live on About.
+  { label: "Visit", href: `${links.about}#${aboutAnchors.location}` },
 ];
 
 export const memberLogin: Link = {

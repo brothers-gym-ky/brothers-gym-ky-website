@@ -24,7 +24,7 @@ Three membership types are sold to the public, each its own type in GymMaster: *
 - [x] `dayPass`: Day Pass membership's Buy Online link.
 - [x] `login`: `https://brothersgymky.gymmasteronline.com/portal/login`
 - [x] `partnerEnquiry`: `https://brothersgymky.gymmasteronline.com/portal/enquiry`, the portal's general enquiry form. Later via API: `POST /v4/m/signup/prospect` with the `CONTACT_US` form.
-- [x] Cancel: no link on the site, on purpose. Online cancellation is on in GymMaster and members find it after they log in. Later via API: `POST /v4/m/member/{id}/membership/{membershipid}/cancel`.
+- [x] Cancel: no "Cancel membership" button or footer link, on purpose. The About FAQ ("How do I cancel?") explains it and links to member login; members cancel in the portal. Later via API: `POST /v4/m/member/{id}/membership/{membershipid}/cancel`.
 
 Other:
 

@@ -13,7 +13,7 @@ export function AboutHero({
 }: AboutHeroContent) {
   return (
     <section aria-labelledby="about-heading" className="border-t border-line">
-      <Container className="flex flex-col gap-10 py-14 md:py-20 lg:flex-row lg:items-center lg:gap-14">
+      <Container className="flex flex-col gap-10 py-14 md:py-20 lg:flex-row lg:items-center lg:gap-14 lg:py-12">
         <div className="flex min-w-0 flex-col gap-5.5 lg:flex-[1_1_560px]">
           <p className="type-eyebrow text-nickel">{eyebrow}</p>
           <h1 id="about-heading" className="type-display text-display-lg leading-display">
@@ -42,7 +42,10 @@ export function AboutHero({
         <ContentImage
           image={image}
           sizes="(min-width: 1024px) 45vw, 100vw"
-          className="aspect-4/5 sm:aspect-4/3 lg:aspect-4/5 lg:flex-[1_1_440px]"
+          // Desktop: the whole hero fits on first view. Height is the viewport minus
+          // the utility bar + header (about 137px) and this section's padding (96px),
+          // capped so it doesn't get silly tall on big monitors.
+          className="aspect-4/5 sm:aspect-4/3 lg:aspect-auto lg:h-[calc(100svh-15rem)] lg:max-h-160 lg:min-h-100 lg:flex-[1_1_440px]"
         >
           <MarkerNote variant="sticker" className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5">
             {markerNote}

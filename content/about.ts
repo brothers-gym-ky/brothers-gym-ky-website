@@ -39,7 +39,9 @@ export const aboutHero: AboutHeroContent = {
   image: {
     src: brothersPhoto,
     alt: "The three brothers standing on the sidewalk under the Brothers Gym 24/7 pole sign on Broadway",
-    position: "50% 72%",
+    // Anchored near the bottom so the brothers stay whole when the desktop
+    // frame is short (it's sized to the viewport); the sign fills the rest.
+    position: "50% 95%",
   },
   markerNote: "Our mom says we're special!",
 };
@@ -92,6 +94,12 @@ export const faq: FaqContent = {
   id: aboutAnchors.faq,
   heading: "FAQ",
   items: [
+    {
+      question: "How do I cancel?",
+      answer:
+        "Log in to the member portal and cancel online. Month to month, no contract, no phone call.",
+      link: { label: "Member login", href: links.login, external: true },
+    },
     {
       question: "How does a day pass work?",
       answer: `${formatPrice(dayPass)} gets you 24 hours. Buy it online, then scan the QR code on the door.`,
