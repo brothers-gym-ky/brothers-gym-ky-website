@@ -24,7 +24,7 @@ Three membership types are sold to the public, each its own type in GymMaster: *
 - [x] `dayPass`: Day Pass membership's Buy Online link.
 - [x] `login`: `https://brothersgymky.gymmasteronline.com/portal/login`
 - [x] `partnerEnquiry`: `https://brothersgymky.gymmasteronline.com/portal/enquiry`, the portal's general enquiry form. Later via API: `POST /v4/m/signup/prospect` with the `CONTACT_US` form.
-- [x] `cancel`: the member portal login. Online cancellation is on in GymMaster; there's no public cancel page because a member has to log in first. Later via API: `POST /v4/m/member/{id}/membership/{membershipid}/cancel`.
+- [x] Cancel: no link on the site, on purpose. Online cancellation is on in GymMaster and members find it after they log in. Later via API: `POST /v4/m/member/{id}/membership/{membershipid}/cancel`.
 
 Other:
 
@@ -40,14 +40,14 @@ Linked from the nav and footer; currently `[TODO]` links. Build each route once 
 
 - [x] About: `/about`. The brothers story, the boring stuff (access, parking, gym rules), FAQ, and location with a Google Maps embed. The homepage no longer has the Brothers or Boring Stuff sections.
 - [x] Training: `/training`. The partners band moved here from the homepage, plus each partner's Instagram and Facebook.
-- [ ] Privacy: `links.privacy`
+- [ ] Privacy: `links.privacy`. The footer link is removed until the page exists; add it back to `footer.links` in `content/site.ts`.
 
 ### Photos
 
 Full specs and how to send them: [`docs/image-requests.md`](docs/image-requests.md).
 
 - [x] **Hero background**: using `inside.jpg` (the rack row). It's a 1200 × 1600 portrait phone shot, fine behind the dark overlay. A wide, high-res gym-floor shot would still be an upgrade (see Nice to have).
-- [x] **Brothers photo**: the About hero uses `brothers-sign.jpg`, `brothersundersign.jpg` with its white border trimmed. `brothers-sidewalk.jpg` (cropped from `brothersundersign2.JPG`) is no longer on the site, free for a homepage teaser later. The old `brothers.jpg` (with the kids, no permission) is removed from the site. It's still in git history.
+- [x] **Brothers photo**: the About hero uses `brothers-sign.jpg`, `brothersundersign.jpg` with its white border trimmed. `brothers-sidewalk.jpg` (cropped from `brothersundersign2.JPG`) is in the homepage About teaser. The old `brothers.jpg` (with the kids, no permission) is removed from the site. It's still in git history.
 - [ ] **Partner logos**: on the site now, recoloured to ivory from logos found online (`public/images/partners/`). Confirm Starks and Pure Drive are OK with it, and ask each for an official logo file (SVG ideally). Pure Drive's is only 252 × 200.
 
 ### Deploy
@@ -114,9 +114,9 @@ Open questions for the build:
 ## Nice to have
 
 - [ ] **Logo as SVG**: sharper everywhere, and removes a small Lighthouse image warning.
-- [ ] **Simplified favicon mark** (just "GYM" or the bull): the full circular logo is hard to read at 16 to 32px.
+- [ ] **Simplified favicon mark**: the full circular logo is hard to read at 16 to 32px. Options proposed 2026-12-03: the bull, "GYM", a "B" on fairway green, or the bull on green. The bull needs a clean file from the designer (SVG or 512 × 512 PNG); the preview used a rough crop from the flyer.
 - [x] **Unused photos**: `inside.jpg` is the hero, `sign.jpg` is in the Visit section.
-- [x] **About page photo**: `exterior-before.jpg` (the building before the reno) is on the About page under the hero.
+- [x] **About page photo**: `exterior-before.jpg` (the building before the reno) is the darkened background of the About page's Location section.
 - [ ] **Meet the brothers** (About page, later): names and a line each, if the brothers want them on the site.
 - [ ] **Bigger hero photo**: a landscape gym-floor shot, 2880 × 1620 minimum, would look sharper than the current 1200px-wide one.
 - [ ] **Future page photos**: sauna and locker rooms, training area, member events (see `docs/image-requests.md`).

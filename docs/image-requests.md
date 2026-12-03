@@ -30,5 +30,5 @@ Anything missing gets a marked `[TODO]` placeholder at the right size until it a
 - Sauna and locker rooms (Facilities): landscape, 2400 × 1600.
 - Functional training area, strongman equipment, dumbbell rack: landscape or portrait, 2000 on the long side.
 - Partners (Starks Sports Training, Pure Drive Golf simulator): official logo files (SVG or large PNG; the site shows them recoloured to ivory, using logos found online for now), plus one photo each.
-- About page: done. Hero is `brothers-sign.jpg` (trimmed from `brothersundersign.jpg`), with `exterior-before.jpg` under it.
+- About page: done. Hero is `brothers-sign.jpg` (trimmed from `brothersundersign.jpg`), and `exterior-before.jpg` is the darkened background behind Location. `brothers-sidewalk.jpg` is in the homepage About teaser.
 - Member appreciation nights or events, for About and Community.
