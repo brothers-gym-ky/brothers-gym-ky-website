@@ -6,12 +6,14 @@ export function WhyDifferent({ heading, items }: WhyDifferentContent) {
   return (
     <Section labelledBy="why-heading" className="flex flex-col gap-9 py-16 md:py-22">
       <SectionHeading id="why-heading" lines={heading} />
-      {/* Two columns even on phones: eight stacked rows ran over 1.5 screens. */}
-      <ul className="grid grid-cols-2 gap-x-4 border-t-2 border-nickel sm:gap-x-0 lg:grid-cols-4">
+      {/* Two columns even on phones: eight stacked rows ran over 1.5 screens.
+          Every cell is the same width (equal columns, no gap, padding inside the
+          cell) and the same height (auto-rows-fr sizes all rows to the tallest). */}
+      <ul className="grid auto-rows-fr grid-cols-2 border-t-2 border-nickel lg:grid-cols-4">
         {items.map((item) => (
           <li
             key={item.stat}
-            className="flex flex-col gap-1.5 border-b border-line py-5 sm:gap-2 sm:pr-6 md:py-6"
+            className="flex flex-col gap-1.5 border-b border-line py-5 pr-4 sm:gap-2 sm:pr-6 md:py-6"
           >
             <h3 className="type-display text-[1.75rem] leading-heading text-fairway-light sm:text-[2.25rem] md:text-[2.75rem]">
               {item.stat}

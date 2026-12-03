@@ -3,7 +3,10 @@ import type { StaticImageData } from "next/image";
 export type Link = {
   label: string;
   href: string;
-  /** Opens off-site (GymMaster, socials, maps). */
+  /**
+   * Off-site (GymMaster, socials, maps). Documentation only: whether a link
+   * opens in a new tab is decided from the href (components/ui/newTab.tsx).
+   */
   external?: boolean;
 };
 
@@ -45,6 +48,25 @@ export type Partner = {
   eyebrow: string;
   body: string;
   cta: Link;
+  /** Social profiles. Each label is the network name, e.g. "Instagram". */
+  socials: Link[];
+};
+
+/** The closing "join" section on inner pages: copy on the left, a plan card on the right. */
+export type JoinBandContent = {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  plan: Plan;
+  /** Smaller text links under the copy, e.g. the day pass or all memberships. */
+  links: Link[];
+};
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+  /** Optional follow-up link shown after the answer. */
+  link?: Link;
 };
 
 export type PlanId = "founding" | "regular" | "dayPass";

@@ -1,5 +1,6 @@
 import type { Link } from "@/content/types";
 import { Container } from "@/components/ui/Container";
+import { NewTabNote, newTabProps } from "@/components/ui/newTab";
 
 type UtilityBarProps = {
   location: string;
@@ -19,9 +20,11 @@ export function UtilityBar({ location, perks, login }: UtilityBarProps) {
         <span>{perks}</span>
         <a
           href={login.href}
+          {...newTabProps(login.href)}
           className="hidden min-h-11 items-center underline-offset-4 hover:text-ivory hover:underline lg:inline-flex"
         >
           {login.label}
+          <NewTabNote href={login.href} />
         </a>
       </Container>
     </div>

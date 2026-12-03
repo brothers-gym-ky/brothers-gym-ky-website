@@ -16,7 +16,7 @@ export function Visit({ id, headingLines, paragraphs, primary, secondary, image 
         <div className="flex flex-col gap-5">
           <SectionHeading id="visit-heading" lines={headingLines} size="address" />
           {paragraphs.map((p) => (
-            <p key={p} className="text-lg leading-[1.55] text-ivory-muted md:text-[1.1875rem]">
+            <p key={p} className="text-lg leading-[1.55] text-pretty text-ivory-muted md:text-[1.1875rem]">
               {p}
             </p>
           ))}
@@ -33,7 +33,9 @@ export function Visit({ id, headingLines, paragraphs, primary, secondary, image 
       <ContentImage
         image={image}
         sizes="(min-width: 1024px) 40vw, 100vw"
-        className="aspect-4/5 sm:aspect-4/3 lg:aspect-4/5 lg:max-w-120 lg:flex-[1_1_400px]"
+        // Capped at 440px so the text column (about 736px at full width) fits
+        // "Questions? Just ask..." (about 703px) on one line.
+        className="aspect-4/5 sm:aspect-4/3 lg:aspect-4/5 lg:max-w-110 lg:flex-[1_1_400px]"
       />
     </Section>
   );

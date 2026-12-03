@@ -12,6 +12,10 @@ export const partners: Partner[] = [
     eyebrow: "Personal + group training",
     body: "Individual training and group sessions for all ages and all levels.",
     cta: { label: "See training options", href: links.starks, external: true },
+    socials: [
+      { label: "Instagram", href: links.starksInstagram, external: true },
+      { label: "Facebook", href: links.starksFacebook, external: true },
+    ],
   },
   {
     name: "Pure Drive Golf Performance",
@@ -19,5 +23,9 @@ export const partners: Partner[] = [
     eyebrow: "Athletic + golf performance",
     body: "Work on your swing in the on-site golf simulator, then go lift.",
     cta: { label: "Book the simulator", href: links.pureDrive, external: true },
+    socials: [
+      { label: "Instagram", href: links.pureDriveInstagram, external: true },
+      { label: "Facebook", href: links.pureDriveFacebook, external: true },
+    ],
   },
 ];

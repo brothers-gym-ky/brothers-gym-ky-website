@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { LimitedTag } from "@/components/ui/LimitedTag";
 import { MarkerNote } from "@/components/ui/MarkerNote";
+import { NewTabNote, newTabProps } from "@/components/ui/newTab";
 import { PriceDisplay } from "@/components/ui/PriceDisplay";
 
 type HeroProps = HeroContent;
@@ -41,7 +42,7 @@ export function Hero({
         </>
       )}
 
-      <Container className="relative flex flex-col gap-10 py-14 md:py-20 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:py-24">
+      <Container className="relative flex flex-col gap-10 py-14 md:py-20 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:py-24">
         <div className="flex min-w-0 flex-col gap-5.5 lg:flex-[1_1_560px]">
           <p className="type-eyebrow text-nickel">{eyebrow}</p>
           <h1
@@ -70,9 +71,11 @@ export function Hero({
           </Button>
           <a
             href={offer.secondary.href}
+            {...newTabProps(offer.secondary.href)}
             className="inline-flex min-h-11 items-center justify-center font-semibold underline underline-offset-4 hover:no-underline"
           >
             {offer.secondary.label}
+            <NewTabNote href={offer.secondary.href} />
           </a>
         </div>
       </Container>
