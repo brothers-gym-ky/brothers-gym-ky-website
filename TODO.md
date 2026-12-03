@@ -114,7 +114,8 @@ Open questions for the build:
 ## Nice to have
 
 - [ ] **Logo as SVG**: sharper everywhere, and removes a small Lighthouse image warning.
-- [ ] **Simplified favicon mark**: the full circular logo is hard to read at 16 to 32px. Options proposed 2026-12-03: the bull, "GYM", a "B" on fairway green, or the bull on green. The bull needs a clean file from the designer (SVG or 512 × 512 PNG); the preview used a rough crop from the flyer.
+- [x] **Simplified favicon mark**: now the bull, ivory on a black circle (`app/icon.png` 32px, `app/apple-icon.png` 180px), built by `npm run icons`.
+- [ ] **Clean bull file**: the icons are made from the bull cropped out of the Starks flyer (`bgymexteriormarketing.jpg`), thresholded and cleaned up. Ask the designer for the bull alone (SVG or 512 × 512 PNG), then point `SOURCE` in `scripts/generate-icons.mjs` at it, set `CROP` to `null`, and re-run `npm run icons`.
 - [x] **Unused photos**: `inside.jpg` is the hero, `sign.jpg` is in the Visit section.
 - [x] **About page photo**: `exterior-before.jpg` (the building before the reno) is the darkened background of the About page's Location section.
 - [ ] **Meet the brothers** (About page, later): names and a line each, if the brothers want them on the site.
