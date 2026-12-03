@@ -1,3 +1,4 @@
+import brothersPhoto from "@/public/images/brothers-sidewalk.jpg";
 import gymFloorPhoto from "@/public/images/inside.jpg";
 import signPhoto from "@/public/images/sign.jpg";
 import { formatPrice, getPlan, partnerCallout, plans } from "./memberships";
@@ -127,6 +128,27 @@ export const inside: InsideContent = {
     },
   ],
   result: "The Brothers Gym vibe",
+};
+
+export type AboutTeaserContent = {
+  eyebrow: string;
+  heading: string;
+  body: string;
+  cta: Link;
+  image: ImageSlot;
+};
+
+/** Short pointer to the About page, where the full brothers story lives. */
+export const aboutTeaser: AboutTeaserContent = {
+  eyebrow: "Stronger together",
+  heading: "Yes, we're actually brothers.",
+  body: "An old motorcycle shop on Broadway, a lot of iron, and a family that lifts here too.",
+  cta: { label: "Read our story", href: links.about },
+  image: {
+    src: brothersPhoto,
+    alt: "The three brothers standing on the sidewalk outside Brothers Gym on Broadway",
+    position: "53% center",
+  },
 };
 
 export type VisitContent = {
