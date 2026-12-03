@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { BoringStuff } from "@/components/sections/home/BoringStuff";
-import { Brothers } from "@/components/sections/home/Brothers";
+import { AboutTeaser } from "@/components/sections/home/AboutTeaser";
 import { Hero } from "@/components/sections/home/Hero";
 import { Inside } from "@/components/sections/home/Inside";
-import { Partners } from "@/components/sections/home/Partners";
 import { Rates } from "@/components/sections/home/Rates";
 import { Visit } from "@/components/sections/home/Visit";
 import { WhyDifferent } from "@/components/sections/home/WhyDifferent";
-import {
-  boringStuff,
-  brothers,
-  hero,
-  inside,
-  partners,
-  rates,
-  visit,
-  whyDifferent,
-} from "@/content/home";
+import { aboutTeaser, hero, inside, rates, visit, whyDifferent } from "@/content/home";
 import { gymJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -36,9 +25,7 @@ export default function HomePage() {
       <WhyDifferent {...whyDifferent} />
       <Rates {...rates} />
       <Inside {...inside} />
-      <Brothers {...brothers} />
-      <Partners {...partners} />
-      <BoringStuff {...boringStuff} />
+      <AboutTeaser {...aboutTeaser} />
       <Visit {...visit} />
     </>
   );

@@ -38,22 +38,31 @@ export const links = {
     "https://brothersgymky.gymmasteronline.com/portal/membership/8de1f1ea91fa731b9697aeac8f4d6aea",
   login: "https://brothersgymky.gymmasteronline.com/portal/login",
   partnerEnquiry: "https://brothersgymky.gymmasteronline.com/portal/enquiry",
-  // Members cancel online from the portal after they log in.
-  cancel: "https://brothersgymky.gymmasteronline.com/portal/login",
+  // Members cancel online from the portal after they log in. There's no
+  // separate cancel link on the site, on purpose.
 
   // Other
   // Directions to the gym's Google Maps place (tracking params removed).
   directions:
     "https://www.google.com/maps/dir//1034+Broadway+St,+Paducah,+KY+42001/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x887a105af785b6cb:0x6178a1397490bced",
+  // Keyless Google Maps embed for the About page's Location section.
+  mapEmbed:
+    "https://maps.google.com/maps?q=1034+Broadway+St,+Paducah,+KY+42001&z=16&output=embed",
   instagram: "https://www.instagram.com/brothersgymky/",
   facebook: "https://www.facebook.com/BrothersGymKY",
-  starks: "https://starkssportstraining.com/",
-  // Pure Drive's homepage. TODO: swap for a direct simulator booking page if they have one.
-  pureDrive: "https://puredriveky.com/",
 
-  // Pages that don't exist yet
-  about: "[TODO: About page]",
-  training: "[TODO: Training page]",
+  // Training partners. We link out to their sites; booking happens there.
+  starks: "https://starkssportstraining.com/",
+  starksInstagram: "https://www.instagram.com/starkssportstraining/",
+  starksFacebook: "https://www.facebook.com/StarksSportsTraining",
+  pureDrive: "https://puredriveky.com/",
+  pureDriveInstagram: "https://www.instagram.com/puredriveky",
+  // The Facebook link from Pure Drive's own site.
+  pureDriveFacebook: "https://www.facebook.com/226565003876191",
+
+  // Pages on this site
+  about: "/about",
+  training: "/training",
   privacy: "[TODO: Privacy page]",
 } as const;
 
@@ -73,11 +82,19 @@ export const anchors = {
   visit: "visit",
 } as const;
 
+/** Anchors on the About page. */
+export const aboutAnchors = {
+  gymInfo: "gym-info",
+  faq: "faq",
+  location: "location",
+} as const;
+
 export const mainNav: Link[] = [
   { label: "About", href: links.about },
   { label: "Memberships", href: `/#${anchors.rates}` },
   { label: "Training", href: links.training },
-  { label: "Visit", href: `/#${anchors.visit}` },
+  // The detailed directions (map, parking, phone) live on About.
+  { label: "Visit", href: `${links.about}#${aboutAnchors.location}` },
 ];
 
 export const memberLogin: Link = {
@@ -89,10 +106,12 @@ export const memberLogin: Link = {
 export const footer = {
   tagline: [site.name, "Locally owned and operated", `Est. ${site.established}`],
   links: [
+    { label: "Gym rules", href: `${links.about}#${aboutAnchors.gymInfo}` },
+    { label: "FAQ", href: `${links.about}#${aboutAnchors.faq}` },
     { label: "Instagram", href: links.instagram, external: true },
     { label: "Facebook", href: links.facebook, external: true },
-    { label: "Cancel membership", href: links.cancel, external: true },
-    { label: "Privacy", href: links.privacy },
+    // No "Cancel membership" link on purpose: members find it after they log in.
+    // Privacy goes back in once links.privacy is a real page.
   ] satisfies Link[],
 };
 
