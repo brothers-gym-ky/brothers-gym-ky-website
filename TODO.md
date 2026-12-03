@@ -38,8 +38,8 @@ Other:
 
 Linked from the nav and footer; currently `[TODO]` links. Build each route once there's real content.
 
-- [ ] About (also the "Read our story" button): `links.about`
-- [ ] Training: `links.training`
+- [x] About: `/about`. The brothers story, the boring stuff (access, parking, gym rules), FAQ, and location with a Google Maps embed. The homepage no longer has the Brothers or Boring Stuff sections.
+- [x] Training: `/training`. The partners band moved here from the homepage, plus each partner's Instagram and Facebook.
 - [ ] Privacy: `links.privacy`
 
 ### Photos
@@ -47,7 +47,7 @@ Linked from the nav and footer; currently `[TODO]` links. Build each route once 
 Full specs and how to send them: [`docs/image-requests.md`](docs/image-requests.md).
 
 - [x] **Hero background**: using `inside.jpg` (the rack row). It's a 1200 × 1600 portrait phone shot, fine behind the dark overlay. A wide, high-res gym-floor shot would still be an upgrade (see Nice to have).
-- [x] **Brothers photo**: `brothers-sidewalk.jpg`, cropped from `brothersundersign2.JPG` to just the three brothers. The old `brothers.jpg` (with the kids, no permission) is removed from the site. It's still in git history.
+- [x] **Brothers photo**: the About hero uses `brothers-sign.jpg`, `brothersundersign.jpg` with its white border trimmed. `brothers-sidewalk.jpg` (cropped from `brothersundersign2.JPG`) is no longer on the site, free for a homepage teaser later. The old `brothers.jpg` (with the kids, no permission) is removed from the site. It's still in git history.
 - [ ] **Partner logos**: on the site now, recoloured to ivory from logos found online (`public/images/partners/`). Confirm Starks and Pure Drive are OK with it, and ask each for an official logo file (SVG ideally). Pure Drive's is only 252 × 200.
 
 ### Deploy
@@ -57,6 +57,7 @@ Full specs and how to send them: [`docs/image-requests.md`](docs/image-requests.
 ### Facts to confirm
 
 - [x] **Map coordinates** (`content/site.ts`, `site.geo`): now the Google Maps pin, 37.0831435, -88.6067907.
+- [ ] **Pure Drive golf simulator**: the Training page says "Work on your swing in the on-site golf simulator" and the link says "Book the simulator", but Pure Drive's own site (checked 2026-12-03) lists an address in Kevil and never mentions a simulator or Brothers Gym. Confirm the simulator is at Brothers Gym, or change the copy in `content/partners.ts`.
 
 ## Happens automatically once the above is done
 
@@ -115,7 +116,8 @@ Open questions for the build:
 - [ ] **Logo as SVG**: sharper everywhere, and removes a small Lighthouse image warning.
 - [ ] **Simplified favicon mark** (just "GYM" or the bull): the full circular logo is hard to read at 16 to 32px.
 - [x] **Unused photos**: `inside.jpg` is the hero, `sign.jpg` is in the Visit section.
-- [ ] **About page photo**: `exterior-before.jpg` (the building before the reno, cropped from `bgymexteriormarketing.jpg`) is saved for the About page.
+- [x] **About page photo**: `exterior-before.jpg` (the building before the reno) is on the About page under the hero.
+- [ ] **Meet the brothers** (About page, later): names and a line each, if the brothers want them on the site.
 - [ ] **Bigger hero photo**: a landscape gym-floor shot, 2880 × 1620 minimum, would look sharper than the current 1200px-wide one.
 - [ ] **Future page photos**: sauna and locker rooms, training area, member events (see `docs/image-requests.md`).
 - [ ] **Real-device check before launch**: VoiceOver on an iPhone, and a Lighthouse run on the live Netlify URL.
