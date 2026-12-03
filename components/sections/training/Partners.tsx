@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { PartnersContent } from "@/content/home";
+import type { PartnersContent } from "@/content/training";
 import { Section } from "@/components/ui/Section";
 
 export function Partners({ heading, partners }: PartnersContent) {
@@ -30,6 +30,22 @@ export function Partners({ heading, partners }: PartnersContent) {
           >
             {partner.cta.label}
           </a>
+          {partner.socials.length > 0 && (
+            <ul className="type-label flex flex-wrap gap-x-5 text-fairway-tint">
+              {partner.socials.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ivory"
+                  >
+                    {/* "Instagram" alone is ambiguous with two partners on the page. */}
+                    <span className="sr-only">{partner.name} on </span>
+                    {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       ))}
     </Section>

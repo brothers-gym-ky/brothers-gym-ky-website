@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { plans } from "@/content/memberships";
 import { site, socialProfiles } from "@/content/site";
 import { absoluteUrl } from "./site-url";
@@ -9,6 +10,43 @@ export const ogImage = {
   height: 630,
   alt: "The Brothers Gym 24/7 sign on Broadway in Paducah, next to the Brothers Gym logo",
 };
+
+/**
+ * Metadata for an inner page. Next merges metadata shallowly, so a page that
+ * sets openGraph or twitter replaces the layout's whole object. This rebuilds
+ * them in full so the share image and site name survive.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+}: {
+  title: string;
+  description: string;
+  path: string;
+}): Metadata {
+  const fullTitle = `${title} | ${site.name}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: site.name,
+      title: fullTitle,
+      description,
+      url: path,
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [ogImage],
+    },
+  };
+}
 
 const prices = plans.map((p) => p.priceUsd);
 

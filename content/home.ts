@@ -1,16 +1,8 @@
-import brothersPhoto from "@/public/images/brothers-sidewalk.jpg";
 import gymFloorPhoto from "@/public/images/inside.jpg";
 import signPhoto from "@/public/images/sign.jpg";
 import { formatPrice, getPlan, partnerCallout, plans } from "./memberships";
-import { partners as partnerList } from "./partners";
 import { anchors, links, site } from "./site";
-import type {
-  ImageSlot,
-  Link,
-  Partner,
-  PartnerCallout,
-  Plan,
-} from "./types";
+import type { ImageSlot, Link, PartnerCallout, Plan } from "./types";
 
 const founding = getPlan("founding");
 const dayPass = getPlan("dayPass");
@@ -134,67 +126,6 @@ export const inside: InsideContent = {
     },
   ],
   result: "The Brothers Gym vibe",
-};
-
-export type BrothersContent = {
-  eyebrow: string;
-  heading: string;
-  paragraphs: string[];
-  cta: Link;
-  image: ImageSlot;
-  markerNote: string;
-};
-
-export const brothers: BrothersContent = {
-  eyebrow: "Stronger together",
-  heading: "Yes, we're actually brothers.",
-  paragraphs: [
-    "We took an old motorcycle shop on Broadway and filled it with iron. We're not the area's premier fitness facility. We're just a really good gym, run by people who lift here too.",
-    "Brothers Gym is a place you belong to, not just a place you pay for. Expect member appreciation nights, community events, and people who learn your name.",
-  ],
-  cta: { label: "Read our story", href: links.about },
-  image: {
-    src: brothersPhoto,
-    alt: "The three brothers standing on the sidewalk outside Brothers Gym on Broadway",
-    position: "53% center",
-  },
-  markerNote: "Our mom says we're special!",
-};
-
-export type PartnersContent = {
-  /** Screen-reader heading; the band has no visible h2. */
-  heading: string;
-  partners: Partner[];
-};
-
-export const partners: PartnersContent = {
-  heading: "Training partners",
-  partners: partnerList,
-};
-
-export type BoringStuffContent = {
-  heading: string;
-  subhead: string;
-  items: { label: string; body: string }[];
-};
-
-export const boringStuff: BoringStuffContent = {
-  heading: "The boring stuff",
-  subhead: "Short list. We trust you.",
-  items: [
-    {
-      label: "Access",
-      body: "24/7 by key fob or Bluetooth. Day passes use the QR code on the door. Manage payment in the GymMaster app.",
-    },
-    {
-      label: "Parking",
-      body: "Large on-site lot with cameras and 24/7 monitoring. Entrance on Broadway.",
-    },
-    {
-      label: "Gym rules",
-      body: "Respect the equipment and your gym neighbors. Re-rack your weights. Chalk is OK. Respect space and privacy while filming. One membership, one member. Strength is for everyone.",
-    },
-  ],
 };
 
 export type VisitContent = {
