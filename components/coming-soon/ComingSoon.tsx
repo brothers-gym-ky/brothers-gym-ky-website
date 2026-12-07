@@ -70,6 +70,14 @@ export function ComingSoon({
             {offer.cta.label}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
+          <a
+            href={offer.dayPass.href}
+            {...newTab(offer.dayPass.href)}
+            className="type-label inline-flex min-h-11 items-center justify-center self-center text-black underline underline-offset-4 hover:text-fairway"
+          >
+            {offer.dayPass.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </Container>
 

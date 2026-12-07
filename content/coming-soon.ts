@@ -1,5 +1,5 @@
 import gymFloorPhoto from "@/public/images/inside.jpg";
-import { getPlan } from "./memberships";
+import { formatPrice, getPlan } from "./memberships";
 import { site } from "./site";
 import type { Link, Photo } from "./types";
 
@@ -18,6 +18,7 @@ import type { Link, Photo } from "./types";
 export const comingSoon = true;
 
 const founding = getPlan("founding");
+const dayPass = getPlan("dayPass");
 
 export type ComingSoonContent = {
   eyebrow: string;
@@ -29,6 +30,7 @@ export type ComingSoonContent = {
     period: string;
     blurb: string;
     cta: Link;
+    dayPass: Link;
   };
   markerNote: string;
   contact: { label: string; links: Link[] };
@@ -48,6 +50,12 @@ export const comingSoonPage: ComingSoonContent = {
       label: "Become a founding member",
       // GymMaster Buy Online link for the Founders membership (same as links.joinFounding on staging).
       href: "https://brothersgymky.gymmasteronline.com/portal/membership/0b1d03ed669b7e9a146103b89d61beec",
+      external: true,
+    },
+    dayPass: {
+      label: `Or grab a ${formatPrice(dayPass)} day pass`,
+      // GymMaster Buy Online link for the Day Pass (same as links.dayPass on staging).
+      href: "https://brothersgymky.gymmasteronline.com/portal/membership/8de1f1ea91fa731b9697aeac8f4d6aea",
       external: true,
     },
   },
