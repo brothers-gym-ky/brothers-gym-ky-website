@@ -45,7 +45,7 @@ export const comingSoonPage: ComingSoonContent = {
     tag: "Founding membership · limited time",
     priceUsd: founding.priceUsd,
     period: founding.period ?? "",
-    blurb: "Full gym, sauna, locker rooms, 24/7 access. Month to month. No contract.",
+    blurb: "Full gym, locker rooms, 24/7 access. Month to month. No contract.",
     cta: {
       label: "Become a founding member",
       // GymMaster Buy Online link for the Founders membership (same as links.joinFounding on staging).
