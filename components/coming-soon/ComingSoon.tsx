@@ -34,50 +34,53 @@ export function ComingSoon({
       />
       <div aria-hidden="true" className="absolute inset-0 bg-black/80" />
 
-      <Container className="relative flex flex-1 flex-col justify-center gap-10 py-10 md:py-16 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-        <div className="flex min-w-0 flex-col gap-5.5 lg:flex-[1_1_560px]">
-          <Image src={logo} alt="Brothers Gym" sizes="96px" className="size-20 md:size-24" />
-          <p className="type-eyebrow text-nickel">{eyebrow}</p>
-          <h1 className="type-display text-display-xl">
-            {headingLines.map((line, i) => (
-              <span key={line} className="block">
-                {line}
-                {i < headingLines.length - 1 && " "}
+      <Container className="relative flex flex-1 flex-col justify-center gap-5.5 py-10 md:py-16">
+        {/* Logo sits above the row so the offer card centers on the text, not the logo. */}
+        <Image src={logo} alt="Brothers Gym" sizes="96px" className="size-20 md:size-24" />
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div className="flex min-w-0 flex-col gap-5.5 lg:flex-[1_1_560px]">
+            <p className="type-eyebrow text-nickel">{eyebrow}</p>
+            <h1 className="type-display text-display-xl">
+              {headingLines.map((line, i) => (
+                <span key={line} className="block">
+                  {line}
+                  {i < headingLines.length - 1 && " "}
+                </span>
+              ))}
+            </h1>
+            <p className="max-w-140 text-lg leading-[1.55] text-ivory-muted md:text-xl">{body}</p>
+            <MarkerNote>{markerNote}</MarkerNote>
+          </div>
+  
+          <div className="flex flex-col gap-3.5 rounded-card bg-ivory p-6 text-black [--focus-ring:var(--color-black)] sm:p-7 lg:max-w-100 lg:flex-[0_0_400px]">
+            <LimitedTag>{offer.tag}</LimitedTag>
+            <p className="type-display text-8xl leading-[0.85]">
+              <span className="sr-only">
+                ${offer.priceUsd} per {offer.period === "mo" ? "month" : offer.period}
               </span>
-            ))}
-          </h1>
-          <p className="max-w-140 text-lg leading-[1.55] text-ivory-muted md:text-xl">{body}</p>
-          <MarkerNote>{markerNote}</MarkerNote>
-        </div>
-
-        <div className="flex flex-col gap-3.5 rounded-card bg-ivory p-6 text-black [--focus-ring:var(--color-black)] sm:p-7 lg:max-w-100 lg:flex-[0_0_400px]">
-          <LimitedTag>{offer.tag}</LimitedTag>
-          <p className="type-display text-8xl leading-[0.85]">
-            <span className="sr-only">
-              ${offer.priceUsd} per {offer.period === "mo" ? "month" : offer.period}
-            </span>
-            <span aria-hidden="true">
-              ${offer.priceUsd}
-              <span className="text-[2rem]">/{offer.period}</span>
-            </span>
-          </p>
-          <p className="text-base leading-normal">{offer.blurb}</p>
-          <a
-            href={offer.cta.href}
-            {...newTab(offer.cta.href)}
-            className="type-button flex min-h-14 w-full items-center justify-center rounded-full bg-fairway px-4 text-center text-2xl leading-none text-ivory no-underline transition-[color,background-color] hover:bg-fairway/85"
-          >
-            {offer.cta.label}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          <a
-            href={offer.dayPass.href}
-            {...newTab(offer.dayPass.href)}
-            className="type-label inline-flex min-h-11 items-center justify-center self-center text-black underline underline-offset-4 hover:text-fairway"
-          >
-            {offer.dayPass.label}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+              <span aria-hidden="true">
+                ${offer.priceUsd}
+                <span className="text-[2rem]">/{offer.period}</span>
+              </span>
+            </p>
+            <p className="text-base leading-normal">{offer.blurb}</p>
+            <a
+              href={offer.cta.href}
+              {...newTab(offer.cta.href)}
+              className="type-button flex min-h-14 w-full items-center justify-center rounded-full bg-fairway px-4 text-center text-2xl leading-none text-ivory no-underline transition-[color,background-color] hover:bg-fairway/85"
+            >
+              {offer.cta.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href={offer.dayPass.href}
+              {...newTab(offer.dayPass.href)}
+              className="type-label inline-flex min-h-11 items-center justify-center self-center text-black underline underline-offset-4 hover:text-fairway"
+            >
+              {offer.dayPass.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </Container>
 
