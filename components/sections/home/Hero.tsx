@@ -62,7 +62,10 @@ export function Hero({
           <MarkerNote>{markerNote}</MarkerNote>
         </div>
 
-        <div className="flex flex-col gap-3.5 rounded-card bg-ivory p-6 text-black [--focus-ring:var(--color-black)] sm:p-7 lg:max-w-100 lg:flex-[0_0_400px]">
+        {/* Bottom padding is ~12px less than top: the day pass link keeps a 44px
+            tap target, which leaves that much empty space below its text, so
+            the visible space above the tag and below the link comes out even. */}
+        <div className="flex flex-col gap-3.5 rounded-card bg-ivory px-6 pt-8 pb-5 text-black [--focus-ring:var(--color-black)] sm:px-8 sm:pt-10 sm:pb-7 lg:max-w-100 lg:flex-[0_0_400px]">
           <LimitedTag>{offer.tag}</LimitedTag>
           <PriceDisplay plan={offer.plan} size="hero" />
           <p className="text-base leading-normal">{offer.blurb}</p>
