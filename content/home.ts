@@ -1,6 +1,9 @@
 import brothersPhoto from "@/public/images/brothers-sidewalk.jpg";
 import gymFloorPhoto from "@/public/images/inside.jpg";
-import signPhoto from "@/public/images/sign.jpg";
+// Cropped from sign.jpg: left 310px (road, truck, construction barrels) and
+// top 320px (empty sky) removed.
+// sign.jpg itself stays whole for the OG image script.
+import signPhoto from "@/public/images/sign-storefront.jpg";
 import { formatPrice, getPlan, partnerCallout, plans } from "./memberships";
 import { anchors, links, site } from "./site";
 import type { ImageSlot, Link, PartnerCallout, Plan } from "./types";
@@ -186,6 +189,8 @@ export const visit: VisitContent = {
   image: {
     src: signPhoto,
     alt: "The Brothers Gym 24/7 pole sign on the white brick corner of the building on Broadway",
-    position: "40% 45%",
+    // Anchored to the top so the BROTHERS sign stays in every frame shape; the
+    // taller 4:5 frames (phone, desktop) reach down to the sidewalk.
+    position: "center top",
   },
 };
