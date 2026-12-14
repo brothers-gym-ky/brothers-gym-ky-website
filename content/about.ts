@@ -31,7 +31,7 @@ export const aboutHero: AboutHeroContent = {
     "Brothers Gym is a place you belong to, not just a place you pay for. Expect member appreciation nights, community events, and people who learn your name.",
   ],
   jumpLinks: [
-    { label: "Access + rules", href: `#${aboutAnchors.gymInfo}` },
+    { label: "Gym rules", href: `#${aboutAnchors.gymInfo}` },
     { label: "FAQ", href: `#${aboutAnchors.faq}` },
     { label: "Location", href: `#${aboutAnchors.location}` },
   ],
@@ -49,38 +49,25 @@ export const aboutHero: AboutHeroContent = {
 export type GymInfoContent = {
   id: string;
   heading: string;
-  subhead: string;
-  items: { label: string; body: string }[];
-  rulesHeading: string;
   rules: string[];
 };
 
+/**
+ * Gym rules, condensed from the membership agreement (version 12/5/2026,
+ * kept locally in docs/, not committed). Keep them in step with it.
+ */
 export const gymInfo: GymInfoContent = {
   id: aboutAnchors.gymInfo,
   heading: "The boring stuff",
-  subhead: "Short list. We trust you.",
-  items: [
-    {
-      label: "Access",
-      body: "24/7 by key fob or Bluetooth. Day passes use the QR code on the door. Manage payment in the GymMaster app.",
-    },
-    {
-      label: "Parking",
-      body: "Large on-site lot with cameras and 24/7 monitoring. Entrance on Broadway Street.",
-    },
-    {
-      label: "Recovery",
-      body: "Locker rooms included with every membership. More recovery amenities coming soon, also included.",
-    },
-  ],
-  rulesHeading: "Gym rules",
   rules: [
-    "Respect the equipment and your gym neighbors.",
-    "Re-rack your weights.",
-    "Chalk is OK.",
-    "Respect space and privacy while filming.",
-    "One membership, one member. No tailgating.",
-    "Strength is for everyone.",
+    "One membership, one member. Your access is yours alone.",
+    "One person through the door at a time. Don't hold it or let anyone follow you in.",
+    "Re-rack your weights and wipe down what you use.",
+    "Respect the equipment and your gym neighbors. Share during busy times.",
+    "Use rack safeties and collars. Lift within your limits.",
+    "Film your sets, not other people. Working out comes first. Content comes second. Always.",
+    "Ages 13 to 15 train with a parent or guardian who's also a member. Minors follow Paducah curfew.",
+    "Emergency? Call 911 first, then let us know. Report broken equipment right away.",
   ],
 };
 
