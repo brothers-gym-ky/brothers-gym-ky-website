@@ -70,7 +70,7 @@ export const gymInfo: GymInfoContent = {
     },
     {
       label: "Recovery",
-      body: "Sauna and locker rooms included with every membership.",
+      body: "Locker rooms included with every membership. More recovery amenities coming soon, also included.",
     },
   ],
   rulesHeading: "Gym rules",
@@ -102,7 +102,7 @@ export const faq: FaqContent = {
     },
     {
       question: "How does a day pass work?",
-      answer: `${formatPrice(dayPass)} gets you 24 hours. Buy it online, then scan the QR code on the door.`,
+      answer: `${formatPrice(dayPass)} gets you 24 hours. Buy it online, then scan the QR code on the door. Join as a full member the same day and we'll waive your day pass fee. Just let us know.`,
       link: { label: "Buy a day pass", href: links.dayPass, external: true },
     },
     {
@@ -117,7 +117,7 @@ export const faq: FaqContent = {
     {
       question: "Do you offer personal training?",
       answer:
-        "Our training partners do: Starks Sports Training and Pure Drive Golf Performance. You'll need a Brothers Gym membership to train with them here.",
+        "Our training partners do: Starks Sports Training and Pure Drive Golf Performance. You can train with them without a Brothers Gym membership, but you'll need one for your own 24/7 access.",
       link: { label: "See training", href: links.training },
     },
   ],
@@ -172,7 +172,7 @@ export const location: LocationContent = {
 export const aboutJoin: JoinBandContent = {
   eyebrow: "Memberships",
   heading: "Come lift with us.",
-  body: "Full gym, sauna, locker rooms, 24/7 access. Month to month. No contract.",
+  body: "Full gym, locker rooms, 24/7 access. Month to month. No contract.",
   plan: founding,
   links: [
     { label: "See all memberships", href: `/#${anchors.rates}` },

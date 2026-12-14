@@ -35,10 +35,10 @@ export const partners: PartnersContent = {
 };
 
 export const trainingJoin: JoinBandContent = {
-  eyebrow: "Membership required",
-  heading: "Training here starts with a membership.",
-  body: "You'll need a Brothers Gym membership to train with our partners here. Month to month. No contract.",
+  eyebrow: "Memberships",
+  heading: "Lift on your own schedule.",
+  body: "You can train with our partners without a Brothers Gym membership. For your own 24/7 access, join Brothers Gym. Month to month. No contract.",
   plan: founding,
-  // No day pass link here: training with a partner needs a membership.
+  // No day pass link here: this band is about ongoing 24/7 access.
   links: [{ label: "See all memberships", href: `/#${anchors.rates}` }],
 };
