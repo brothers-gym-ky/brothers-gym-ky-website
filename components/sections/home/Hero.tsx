@@ -75,7 +75,7 @@ export function Hero({
           <a
             href={offer.secondary.href}
             {...newTabProps(offer.secondary.href)}
-            className="inline-flex min-h-11 items-center justify-center font-semibold underline underline-offset-4 hover:no-underline"
+            className="inline-flex min-h-11 items-center justify-center text-lg font-semibold underline underline-offset-4 hover:no-underline"
           >
             {offer.secondary.label}
             <NewTabNote href={offer.secondary.href} />
