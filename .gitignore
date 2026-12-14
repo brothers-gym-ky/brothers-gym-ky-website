@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Membership agreement: internal reference only, not public
 docs/BROTHERS_GYM_membership_agreement.pdf
+
+# Designer source files (large SVGs with embedded textures): local only
+design-source/
