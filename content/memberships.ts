@@ -9,8 +9,8 @@ export const plans: Plan[] = [
     limited: true,
     featured: true,
     priceUsd: 49,
-    period: "mo",
-    blurb: "Get in early and keep the founder rate. Everything, 24/7.",
+    period: "month",
+    blurb: "Get in early and keep the founder rate.",
     cta: { label: "Join as a founder", href: links.joinFounding, external: true },
   },
   {
@@ -20,7 +20,7 @@ export const plans: Plan[] = [
     limited: false,
     featured: false,
     priceUsd: 59,
-    period: "mo",
+    period: "month",
     blurb: "Full access, any hour. Month to month.",
     cta: { label: "Join", href: links.join, external: true },
   },
@@ -49,7 +49,7 @@ export function getPlan(id: PlanId): Plan {
   return plan;
 }
 
-/** "$49/mo" or "$15". */
+/** "$49/month" or "$15". */
 export function formatPrice(plan: Plan): string {
   return plan.period ? `$${plan.priceUsd}/${plan.period}` : `$${plan.priceUsd}`;
 }

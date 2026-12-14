@@ -79,7 +79,7 @@ export type Plan = {
   featured: boolean;
   priceUsd: number;
   /** null = one-time purchase. */
-  period: "mo" | null;
+  period: "month" | null;
   blurb: string;
   cta: Link;
 };
