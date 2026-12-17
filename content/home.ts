@@ -1,14 +1,12 @@
-import brothersPhoto from "@/public/images/brothers.jpg";
+import brothersPhoto from "@/public/images/brothers-sidewalk.jpg";
+import gymFloorPhoto from "@/public/images/inside.jpg";
+// Cropped from sign.jpg: left 310px (road, truck, construction barrels) and
+// top 320px (empty sky) removed.
+// sign.jpg itself stays whole for the OG image script.
+import signPhoto from "@/public/images/sign-storefront.jpg";
 import { formatPrice, getPlan, partnerCallout, plans } from "./memberships";
-import { partners as partnerList } from "./partners";
 import { anchors, links, site } from "./site";
-import type {
-  ImageSlot,
-  Link,
-  Partner,
-  PartnerCallout,
-  Plan,
-} from "./types";
+import type { ImageSlot, Link, PartnerCallout, Plan } from "./types";
 
 const founding = getPlan("founding");
 const dayPass = getPlan("dayPass");
@@ -31,22 +29,21 @@ export type HeroContent = {
 export const hero: HeroContent = {
   eyebrow: `Locally owned · Est. ${site.established} · ${site.address.city}, ${site.address.region}`,
   headingLines: ["Strength is", "built here."],
-  body: "A gym for lifters, by lifters, and for anyone ready to start. Old school iron, college weight room energy, and a crew that is glad you showed up.",
+  body: "A gym for lifters, by lifters. Old-school iron meets modern strength equipment, with plenty of room to train your way. Indoor turf, strongman implements, kettlebells, dedicated posing room, and showers. Great music, the best vibes, and a crew that's glad you showed up. Let's get stronger together.",
   markerNote: "Marketing budget: $0. Good gym though.",
-  // TODO: replace with a landscape gym-floor photo (docs/image-requests.md).
-  // Once it's a real photo it sits behind a 76% dark overlay, so alt stays "".
+  // Portrait phone shot (1200 x 1600): tall on mobile, a band of the rack row on
+  // desktop. Sits behind a 76% dark overlay, so it's decorative and alt stays "".
+  // A wider, higher-res gym-floor photo is still on the wish list.
   image: {
-    placeholder: true,
-    todo: "Hero photo, landscape gym floor",
-    width: 2880,
-    height: 1620,
+    src: gymFloorPhoto,
     alt: "",
+    position: "center 52%",
   },
   offer: {
     tag: "Founding membership · limited time",
     plan: founding,
     blurb:
-      "Full gym, sauna, locker rooms, 24/7 access. Month to month. No contract.",
+      "24/7 access. Sign up online and unlock the door with your phone. No contracts, sign-up fees, cancellation fees, yearly enhancement fees, or BS.",
     primary: {
       label: "Become a founding member",
       href: links.joinFounding,
@@ -64,8 +61,9 @@ export const hero: HeroContent = {
 export const headerCta = {
   label: `Join for ${formatPrice(founding)}`,
   shortLabel: "Join",
-  // Mockup jumps to the rates section; the hero is the direct-to-signup path.
-  href: `/#${anchors.rates}`,
+  // Straight to the founding signup in GymMaster (the price in the label is
+  // the founding rate). "Memberships" in the nav still jumps to all the plans.
+  href: links.joinFounding,
 };
 
 export type WhyDifferentContent = {
@@ -76,14 +74,26 @@ export type WhyDifferentContent = {
 export const whyDifferent: WhyDifferentContent = {
   heading: "Not just a gym. Your gym.",
   items: [
-    { stat: site.hours, text: "Key fob access, any hour. Snow days included." },
+    { stat: site.hours, text: "Access with your phone or key fob. Train on your schedule." },
     { stat: "No contract", text: "Month to month. Cancel online, no phone call." },
-    { stat: "Local", text: "Locally owned and operated. A family business." },
-    { stat: "Strength", text: "Racks, iron, strongman and powerlifting friendly." },
-    { stat: "Community", text: "Member appreciation nights and events." },
-    { stat: "Parking", text: "Big on-site lot with cameras and 24/7 monitoring." },
+    { stat: "Community", text: "Member events, community gatherings, sports watch parties." },
+    {
+      stat: "Parking",
+      text: "Dedicated lot just before the building on Broadway St, with 24/7 monitoring.",
+    },
     { stat: "Downtown", text: `${site.address.short}. Easy to get to, hard to miss.` },
-    { stat: "Recovery", text: "Sauna and locker rooms included." },
+    {
+      stat: "Local",
+      text: "Locally owned and operated by born and bred Paducahans. A family business.",
+    },
+    {
+      stat: "Strength",
+      text: "Racks, iron plates, barbells, dumbbells, kettlebells. Bodybuilding, powerlifting, athlete, and strongman friendly.",
+    },
+    {
+      stat: "Recovery",
+      text: "Coming soon. All recovery amenities included in membership.",
+    },
   ],
 };
 
@@ -135,65 +145,25 @@ export const inside: InsideContent = {
   result: "The Brothers Gym vibe",
 };
 
-export type BrothersContent = {
+export type AboutTeaserContent = {
   eyebrow: string;
   heading: string;
-  paragraphs: string[];
+  body: string;
   cta: Link;
   image: ImageSlot;
-  markerNote: string;
 };
 
-export const brothers: BrothersContent = {
+/** Short pointer to the About page, where the full brothers story lives. */
+export const aboutTeaser: AboutTeaserContent = {
   eyebrow: "Stronger together",
   heading: "Yes, we're actually brothers.",
-  paragraphs: [
-    "We took an old motorcycle shop on Broadway and filled it with iron. We're not the area's premier fitness facility. We're just a really good gym, run by people who lift here too.",
-    "Brothers Gym is a place you belong to, not just a place you pay for. Expect member appreciation nights, community events, and people who learn your name.",
-  ],
+  body: "An old motorcycle shop on Broadway, a lot of iron, and a family that lifts here too.",
   cta: { label: "Read our story", href: links.about },
   image: {
     src: brothersPhoto,
-    alt: "The brothers and their kids in Brothers Gym shirts in front of the bull logo",
-    position: "center 30%",
+    alt: "The three brothers standing on the sidewalk outside Brothers Gym on Broadway",
+    position: "53% center",
   },
-  markerNote: "Our mom says we're special!",
-};
-
-export type PartnersContent = {
-  /** Screen-reader heading; the band has no visible h2. */
-  heading: string;
-  partners: Partner[];
-};
-
-export const partners: PartnersContent = {
-  heading: "Training partners",
-  partners: partnerList,
-};
-
-export type BoringStuffContent = {
-  heading: string;
-  subhead: string;
-  items: { label: string; body: string }[];
-};
-
-export const boringStuff: BoringStuffContent = {
-  heading: "The boring stuff",
-  subhead: "Short list. We trust you.",
-  items: [
-    {
-      label: "Access",
-      body: "24/7 by key fob or Bluetooth. Day passes use the QR code on the door. Manage payment in the GymMaster app.",
-    },
-    {
-      label: "Parking",
-      body: "Large on-site lot with cameras and 24/7 monitoring. Entrance on Broadway.",
-    },
-    {
-      label: "Gym rules",
-      body: "Respect the equipment and your gym neighbors. Re-rack your weights. Chalk is OK. Respect space and privacy while filming. One membership, one member. Strength is for everyone.",
-    },
-  ],
 };
 
 export type VisitContent = {
@@ -202,6 +172,7 @@ export type VisitContent = {
   paragraphs: string[];
   primary: Link;
   secondary: Link;
+  image: ImageSlot;
 };
 
 const [streetNumber, ...streetName] = site.address.short.split(" ");
@@ -215,4 +186,11 @@ export const visit: VisitContent = {
   ],
   primary: { label: headerCta.label, href: headerCta.href },
   secondary: { label: "Directions", href: links.directions, external: true },
+  image: {
+    src: signPhoto,
+    alt: "The Brothers Gym 24/7 pole sign on the white brick corner of the building on Broadway",
+    // Anchored to the top so the BROTHERS sign stays in every frame shape; the
+    // taller 4:5 frames (phone, desktop) reach down to the sidewalk.
+    position: "center top",
+  },
 };

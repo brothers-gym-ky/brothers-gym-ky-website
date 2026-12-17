@@ -28,7 +28,7 @@ const fairway = "#2E5339";
 
 const [sign, logo, display, mono] = await Promise.all([
   asDataUri("public/images/sign.jpg", "image/jpeg"),
-  asDataUri("public/images/logo-ivory.png", "image/png"),
+  asDataUri("public/images/logo-circle.svg", "image/svg+xml"),
   googleFont("family=Big+Shoulders:opsz,wght@72,900"),
   googleFont("family=IBM+Plex+Mono:wght@500"),
 ]);
@@ -61,7 +61,7 @@ const image = h(
         flex: 1,
       },
     },
-    h("img", { src: logo, width: 150, height: 149 }),
+    h("img", { src: logo, width: 150, height: 150 }),
     h(
       "div",
       {

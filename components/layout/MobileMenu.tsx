@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Link } from "@/content/types";
 import { Button } from "@/components/ui/Button";
+import { NewTabNote, newTabProps } from "@/components/ui/newTab";
 
 type MobileMenuProps = {
   nav: Link[];
@@ -98,10 +99,12 @@ export function MobileMenu({ nav, cta, login }: MobileMenuProps) {
             <li className="border-b border-line">
               <a
                 href={login.href}
+                {...newTabProps(login.href)}
                 onClick={() => close(false)}
                 className="type-label flex min-h-14 items-center text-nickel no-underline hover:text-ivory"
               >
                 {login.label}
+                <NewTabNote href={login.href} />
               </a>
             </li>
           </ul>

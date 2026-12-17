@@ -1,7 +1,7 @@
 import Image from "next/image";
 import NextLink from "next/link";
 import type { Link } from "@/content/types";
-import logo from "@/public/images/logo-ivory.png";
+import logo from "@/public/images/logo-circle.svg";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { MobileMenu } from "./MobileMenu";

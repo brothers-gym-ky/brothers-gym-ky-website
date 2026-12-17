@@ -27,7 +27,7 @@ export function Rates({ id, eyebrow, heading, plans, partnerCallout }: RatesCont
         </p>
         <Button
           href={partnerCallout.cta.href}
-          variant="secondary-muted"
+          variant="secondary"
           size="sm"
           className="self-start sm:self-auto"
         >

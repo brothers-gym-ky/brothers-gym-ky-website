@@ -1,4 +1,3 @@
-.DS_Store
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
@@ -41,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Membership agreement: internal reference only, not public
+docs/BROTHERS_GYM_membership_agreement.pdf
+
+# Designer source files (large SVGs with embedded textures): local only
+design-source/

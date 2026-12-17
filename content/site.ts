@@ -13,9 +13,8 @@ export const site = {
     short: "1034 Broadway",
     area: "Downtown Paducah",
   },
-  // From OpenStreetMap (house-level match for 1034 Broadway Street).
-  // TODO: confirm against the Google Maps pin; OSM has a second point ~75m west.
-  geo: { latitude: 37.0832306, longitude: -88.6064588 },
+  // From the Google Maps pin for 1034 Broadway St.
+  geo: { latitude: 37.0831435, longitude: -88.6067907 },
   phone: { display: "(270) 201-5994", e164: "+12702015994" },
   hours: "24/7",
   /** schema.org openingHours format. */
@@ -30,26 +29,40 @@ export const site = {
  * "[TODO: ...]" values are placeholders still waiting on a real link.
  */
 export const links = {
-  // GymMaster
-  join: "[TODO: GymMaster join URL]",
-  // TODO: confirm whether founding members sign up through their own GymMaster
-  // link. Until then this matches `join`.
-  joinFounding: "[TODO: GymMaster join URL]",
-  dayPass: "[TODO: GymMaster day pass URL]",
-  login: "[TODO: GymMaster member login URL]",
-  partnerEnquiry: "[TODO: GymMaster community partner enquiry URL]",
-  cancel: "[TODO: GymMaster cancel membership URL]",
+  // GymMaster member portal. Join, founding, and day pass are each their own
+  // membership type, so each gets that type's "Buy Online" (signup_url) link.
+  join: "https://brothersgymky.gymmasteronline.com/portal/membership/1a08933c659d8287609c16fed3bc1845",
+  joinFounding:
+    "https://brothersgymky.gymmasteronline.com/portal/membership/0b1d03ed669b7e9a146103b89d61beec",
+  dayPass:
+    "https://brothersgymky.gymmasteronline.com/portal/membership/8de1f1ea91fa731b9697aeac8f4d6aea",
+  login: "https://brothersgymky.gymmasteronline.com/portal/login",
+  partnerEnquiry: "https://brothersgymky.gymmasteronline.com/portal/enquiry",
+  // Members cancel online from the portal after they log in. There's no
+  // separate cancel link on the site, on purpose.
 
   // Other
-  directions: "[TODO: Google Maps directions URL]",
-  instagram: "[TODO: Instagram URL]",
-  facebook: "[TODO: Facebook URL]",
-  starks: "[TODO: Starks Sports Training URL]",
-  pureDrive: "[TODO: Pure Drive Golf Performance simulator booking URL]",
+  // Directions to the gym's Google Maps place (tracking params removed).
+  directions:
+    "https://www.google.com/maps/dir//1034+Broadway+St,+Paducah,+KY+42001/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x887a105af785b6cb:0x6178a1397490bced",
+  // Keyless Google Maps embed for the About page's Location section.
+  mapEmbed:
+    "https://maps.google.com/maps?q=1034+Broadway+St,+Paducah,+KY+42001&z=16&output=embed",
+  instagram: "https://www.instagram.com/brothersgymky/",
+  facebook: "https://www.facebook.com/BrothersGymKY",
 
-  // Pages that don't exist yet
-  about: "[TODO: About page]",
-  training: "[TODO: Training page]",
+  // Training partners. We link out to their sites; booking happens there.
+  starks: "https://starkssportstraining.com/",
+  starksInstagram: "https://www.instagram.com/starkssportstraining/",
+  starksFacebook: "https://www.facebook.com/StarksSportsTraining",
+  pureDrive: "https://puredriveky.com/",
+  pureDriveInstagram: "https://www.instagram.com/puredriveky",
+  // The Facebook link from Pure Drive's own site.
+  pureDriveFacebook: "https://www.facebook.com/226565003876191",
+
+  // Pages on this site
+  about: "/about",
+  training: "/training",
   privacy: "[TODO: Privacy page]",
 } as const;
 
@@ -69,11 +82,19 @@ export const anchors = {
   visit: "visit",
 } as const;
 
+/** Anchors on the About page. */
+export const aboutAnchors = {
+  gymInfo: "gym-info",
+  faq: "faq",
+  location: "location",
+} as const;
+
 export const mainNav: Link[] = [
   { label: "About", href: links.about },
   { label: "Memberships", href: `/#${anchors.rates}` },
   { label: "Training", href: links.training },
-  { label: "Visit", href: `/#${anchors.visit}` },
+  // The detailed directions (map, parking, phone) live on About.
+  { label: "Visit", href: `${links.about}#${aboutAnchors.location}` },
 ];
 
 export const memberLogin: Link = {
@@ -85,10 +106,12 @@ export const memberLogin: Link = {
 export const footer = {
   tagline: [site.name, "Locally owned and operated", `Est. ${site.established}`],
   links: [
+    { label: "Gym rules", href: `${links.about}#${aboutAnchors.gymInfo}` },
+    { label: "FAQ", href: `${links.about}#${aboutAnchors.faq}` },
     { label: "Instagram", href: links.instagram, external: true },
     { label: "Facebook", href: links.facebook, external: true },
-    { label: "Cancel membership", href: links.cancel, external: true },
-    { label: "Privacy", href: links.privacy },
+    // No "Cancel membership" link on purpose: members find it after they log in.
+    // Privacy goes back in once links.privacy is a real page.
   ] satisfies Link[],
 };
 
