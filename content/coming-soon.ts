@@ -15,7 +15,7 @@ import type { Link, Photo } from "./types";
  * purpose: staging already rewrites those lines in site.ts, and keeping this
  * change in new files means merging staging into main won't conflict.
  */
-export const comingSoon = true;
+export const comingSoon = false;
 
 const founding = getPlan("founding");
 const dayPass = getPlan("dayPass");
@@ -64,8 +64,16 @@ export const comingSoonPage: ComingSoonContent = {
     label: `${site.address.short} / ${site.address.area}`,
     links: [
       { label: site.phone.display, href: `tel:${site.phone.e164}` },
-      { label: "Instagram", href: "https://www.instagram.com/brothersgymky/", external: true },
-      { label: "Facebook", href: "https://www.facebook.com/BrothersGymKY", external: true },
+      {
+        label: "Instagram",
+        href: "https://www.instagram.com/brothersgymky/",
+        external: true,
+      },
+      {
+        label: "Facebook",
+        href: "https://www.facebook.com/BrothersGymKY",
+        external: true,
+      },
     ],
   },
   // Same treatment as the homepage hero: decorative, behind a dark overlay.
